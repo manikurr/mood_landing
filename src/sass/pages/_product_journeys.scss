@@ -1,0 +1,831 @@
+/* ============================================================================
+   Mood Studio — Product Journey Styles
+   Covers: Interactive Service Menu (/serve), Ritual Tray, Enhanced Booking
+   Steps & Confirmation Pass (/booking), Team & FAQ (/about-us), Packages
+   (/urban), and Concierge Arrival & Event Inquiry (/contact-us).
+   ========================================================================== */
+
+.services_drawer_list {
+  max-width: 108rem;
+  padding: 0 2rem;
+
+  .mood_header_links_nav_ul_li a {
+    font-size: clamp(3rem, 3.8vw, 4.4rem);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   1. Interactive Service Menu (/serve) & Sticky Ritual Tray
+   -------------------------------------------------------------------------- */
+.services_quote_list_l.interactive_item {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 1.4rem 1.2rem;
+  border-radius: var(--sc-r-sm);
+  transition: background-color 160ms var(--sc-ease-out);
+
+  &.is-picked {
+    background-color: rgba(236, 174, 147, 0.16);
+    border-bottom-color: $color_base_theme_dark;
+  }
+
+  .menu_item_copy {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.6rem;
+    width: 100%;
+  }
+
+  .menu_item_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.2rem;
+
+    .menu_item_title {
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: #14110e;
+    }
+
+    .price {
+      font-size: 1.55rem;
+      color: #14110e;
+      white-space: nowrap;
+    }
+  }
+
+  .menu_item_desc {
+    font-size: 1.4rem;
+    font-family: 'Avenir-Book', sans-serif;
+    color: #4f4842;
+    line-height: 1.5;
+  }
+
+  .menu_item_meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.4rem;
+    font-size: 1.3rem;
+    color: #59534e;
+  }
+
+  .menu_pick_btn {
+    min-height: 3.8rem;
+    padding: 0.5rem 1.4rem;
+    border-radius: var(--sc-r-sm);
+    border: 1px solid #59534e;
+    background-color: transparent;
+    color: #14110e;
+    font-family: 'Avenir-Roman', sans-serif;
+    font-size: 1.3rem;
+    transition: background-color 150ms var(--sc-ease-out), color 150ms var(--sc-ease-out);
+
+    &.active {
+      background-color: #14110e;
+      border-color: #14110e;
+      color: $color_base_theme;
+    }
+  }
+}
+
+.menu_packages_section {
+  padding: 5rem 0 3rem;
+  background-color: #efeae2;
+
+  .menu_packages_lead {
+    font-size: 1.65rem;
+    font-family: 'Avenir-Book', sans-serif;
+    color: #4f4842;
+    text-align: center;
+    max-width: 58ch;
+    margin: 1rem auto 3.6rem;
+  }
+
+  .menu_packages_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.4rem;
+
+    @include respond-below(md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .menu_package_card {
+    background-color: #faf8f5;
+    border: 1px solid rgba(20, 17, 14, 0.14);
+    border-radius: var(--sc-r-md);
+    padding: 2.8rem;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.2rem;
+
+    .menu_package_top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.25rem;
+      color: #59534e;
+    }
+
+    .menu_package_badge {
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background-color: rgba(146, 116, 102, 0.16);
+      color: #5d4438;
+      font-weight: 600;
+    }
+
+    .menu_package_title {
+      font-family: 'LeGrandRegular-Regular', serif;
+      font-size: 2.8rem;
+      font-weight: normal;
+      color: #14110e;
+    }
+
+    .menu_package_price {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #14110e;
+    }
+
+    .menu_package_list {
+      list-style: disc;
+      padding-left: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      row-gap: 0.6rem;
+      font-size: 1.45rem;
+      color: #4f4842;
+      margin-bottom: 1.2rem;
+    }
+
+    .menu_package_btn {
+      margin-top: auto;
+      min-height: 4.6rem;
+      border: none;
+      border-radius: var(--sc-r-sm);
+      background-color: #14110e;
+      color: $color_base_theme;
+      font-family: 'Avenir-Roman', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+  }
+}
+
+.ritual_sticky_tray {
+  position: sticky;
+  bottom: 2rem;
+  z-index: 80;
+  width: min(92%, 78rem);
+  margin: 0 auto 3rem;
+  padding: 1.4rem 2.2rem;
+  border-radius: var(--sc-r-md);
+  background-color: #14110e;
+  color: $color-white;
+  box-shadow: var(--sc-e3);
+  border: 1px solid rgba(236, 174, 147, 0.4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+
+  .ritual_sticky_info {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.45rem;
+
+    strong {
+      color: $color_base_theme;
+      font-size: 1.6rem;
+    }
+  }
+
+  .ritual_sticky_actions {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .ritual_tray_clear {
+    min-height: 4.2rem;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid rgba(245, 239, 234, 0.35);
+    border-radius: var(--sc-r-sm);
+    background: transparent;
+    color: $color-white;
+    font-size: 1.35rem;
+  }
+
+  .ritual_tray_book {
+    min-height: 4.4rem;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: var(--sc-r-sm);
+    background-color: $color_base_theme;
+    color: #14110e;
+    font-family: 'Avenir-Roman', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   2. Enhanced Booking Wizard & Instant Confirmation Pass (/booking)
+   -------------------------------------------------------------------------- */
+.booking_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.6rem 3rem 1.8rem !important;
+
+  .booking_header_btn {
+    margin: 0 !important;
+  }
+
+  .booking_header_menu_link {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #59534e;
+    color: #14110e;
+    font-family: 'Avenir-Roman', sans-serif;
+    font-size: 1.4rem;
+    min-height: 4.2rem;
+    padding: 0.4rem 0;
+  }
+}
+
+.booking_step_block {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+  margin-top: 2.4rem;
+
+  .booking_step_label {
+    font-size: 1.4rem;
+    font-family: 'Avenir-Roman', sans-serif;
+    color: #3d3732;
+    font-weight: 600;
+  }
+}
+
+.booking_service_pills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+
+  .booking_service_pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    min-height: 4.4rem;
+    padding: 0.8rem 1.2rem;
+    border-radius: var(--sc-r-sm);
+    border: 1px solid #9e968f;
+    background-color: #fff;
+    color: #14110e;
+    font-size: 1.35rem;
+    text-align: left;
+
+    &.active {
+      background-color: #14110e;
+      border-color: #14110e;
+      color: $color_base_theme;
+    }
+  }
+}
+
+.booking_select_control {
+  min-height: 4.8rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--sc-r-sm);
+  border: 1px solid #76706a;
+  background-color: #fff;
+  color: #14110e;
+  font-size: max(1.55rem, 16px);
+  font-family: 'Avenir-Book', sans-serif;
+}
+
+.booking_private_toggle {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0 2.4rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--sc-r-sm);
+  background-color: rgba(146, 116, 102, 0.11);
+
+  input[type='checkbox'] {
+    width: 2rem;
+    height: 2rem;
+    accent-color: $color_base_theme_dark;
+    flex-shrink: 0;
+  }
+
+  label {
+    font-size: 1.45rem;
+    color: #2b2623;
+    cursor: pointer;
+  }
+}
+
+.booking_quick_dates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2.4rem;
+
+  @include respond-below(xs) {
+    grid-template-columns: 1fr;
+  }
+
+  .booking_quick_date_btn {
+    min-height: 5.4rem;
+    padding: 0.8rem 1.2rem;
+    border-radius: var(--sc-r-sm);
+    border: 1px solid #8c847d;
+    background-color: #fff;
+    color: #14110e;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    font-size: 1.45rem;
+
+    small {
+      font-size: 1.2rem;
+      opacity: 0.78;
+    }
+
+    &.active {
+      background-color: #14110e;
+      border-color: #14110e;
+      color: $color_base_theme;
+    }
+  }
+}
+
+.date .people_wrapper_input.single_date_grid {
+  grid-template-columns: 1fr;
+  margin-top: 1.8rem;
+}
+
+.booking_hours_card {
+  margin: 2.4rem 0;
+  padding: 1.6rem 1.8rem;
+  border-radius: var(--sc-r-sm);
+  background-color: #ede8e0;
+  font-size: 1.4rem;
+
+  strong {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: #14110e;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.4rem;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      color: #4f4842;
+    }
+  }
+}
+
+.booking_summary_placeholder {
+  font-size: 1.35rem;
+  color: rgba(245, 239, 234, 0.84);
+}
+
+.booking_summary_discount {
+  color: #a9e5bb !important;
+}
+
+.promo_input_row {
+  display: flex;
+  gap: 1rem;
+
+  input {
+    flex: 1;
+  }
+
+  .promo_apply_btn {
+    min-height: 4.8rem;
+    padding: 0 2rem;
+    border-radius: var(--sc-r-sm);
+    border: 1px solid #14110e;
+    background-color: #14110e;
+    color: $color_base_theme;
+    font-family: 'Avenir-Roman', sans-serif;
+    font-size: 1.45rem;
+  }
+}
+
+.promo_feedback {
+  font-size: 1.35rem;
+  color: #3a5a40;
+  margin-top: 0.4rem;
+}
+
+.checkout_payment_fieldset {
+  border: 1px solid #b5ada6;
+  border-radius: var(--sc-r-sm);
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+
+  legend {
+    padding: 0 0.6rem;
+    font-weight: 600;
+  }
+
+  .payment_radio_option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.45rem;
+    color: #14110e;
+    cursor: pointer;
+
+    input[type='radio'] {
+      width: 1.8rem;
+      height: 1.8rem;
+      accent-color: #14110e;
+    }
+  }
+}
+
+.form_details_container_textarea {
+  padding: 1rem 1.2rem;
+  border: 1px solid #767676;
+  border-radius: 0.6rem;
+  font-size: max(1.55rem, 16px);
+  font-family: 'Avenir-Book', sans-serif;
+  resize: vertical;
+  background-color: #fff;
+  color: #14110e;
+}
+
+.booking_pass_card {
+  background-color: #fff;
+  border: 1px solid #cfc7be;
+  border-radius: var(--sc-r-md);
+  padding: 2.8rem;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.6rem;
+  box-shadow: var(--sc-e1);
+
+  .booking_pass_kicker {
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $color_base_theme_dark;
+    font-weight: 600;
+  }
+
+  .booking_pass_ref {
+    font-size: 1.7rem;
+    padding: 1rem 1.4rem;
+    background-color: #f6f3ee;
+    border-radius: var(--sc-r-sm);
+    color: #14110e;
+  }
+
+  .booking_pass_details {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.9rem;
+    border-top: 1px solid #e2dcd4;
+    border-bottom: 1px solid #e2dcd4;
+    padding: 1.4rem 0;
+
+    p {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.2rem;
+      font-size: 1.45rem;
+      color: #4f4842;
+
+      strong {
+        color: #14110e;
+        text-align: right;
+      }
+
+      &.booking_pass_total {
+        font-size: 1.75rem;
+        padding-top: 0.8rem;
+      }
+    }
+  }
+
+  .booking_pass_parking {
+    font-size: 1.4rem;
+    color: #4f4842;
+    line-height: 1.55;
+  }
+
+  .booking_pass_actions {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+  }
+
+  .booking_secondary_btn {
+    min-height: 4.6rem;
+    border: 1px solid #76706a;
+    border-radius: 1rem;
+    background: transparent;
+    color: #14110e;
+    font-size: 1.5rem;
+    font-family: 'Avenir-Roman', sans-serif;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   3. Subpage Journeys: About & Team, Packages (/urban), Contact (/contact-us)
+   -------------------------------------------------------------------------- */
+.mood_subpage {
+  background-color: var(--sc-canvas);
+  color: var(--sc-ink);
+}
+
+.mood_subpage_section {
+  background-color: #0d0a09;
+
+  &.mood_subpage_alt {
+    background-color: #15100e;
+  }
+}
+
+.mood_team_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.8rem;
+  margin-top: 4rem;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+
+  .mood_team_card {
+    background-color: var(--sc-surface);
+    border: 1px solid var(--sc-hairline);
+    border-radius: var(--sc-r-lg);
+    padding: 3rem;
+    box-shadow: var(--sc-e2), var(--sc-edge);
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+
+    .mood_team_meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $color_base_theme;
+    }
+
+    .mood_team_name {
+      font-family: 'LeGrandRegular-Regular', serif;
+      font-size: 3.2rem;
+      font-weight: normal;
+      color: var(--sc-ink);
+    }
+
+    .mood_team_role {
+      font-size: 1.5rem;
+      color: var(--sc-ink-soft);
+    }
+
+    .mood_team_bio {
+      font-size: 1.55rem;
+      color: rgba(245, 239, 234, 0.86);
+      line-height: 1.58;
+      margin-bottom: 0.8rem;
+    }
+  }
+}
+
+.mood_apothecary_split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3.2rem, 5vw, 7.2rem);
+  align-items: center;
+
+  @include respond-below(md) {
+    grid-template-columns: 1fr;
+  }
+
+  .mood_apothecary_showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+
+    img {
+      width: 100%;
+      height: 22rem;
+      object-fit: cover;
+      border-radius: var(--sc-r-md);
+      border: 1px solid var(--sc-hairline);
+    }
+  }
+}
+
+.mood_faq_wrap {
+  max-width: 92rem;
+
+  .mood_faq_list {
+    margin-top: 3.2rem;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.4rem;
+  }
+
+  .mood_faq_item {
+    background-color: var(--sc-surface);
+    border: 1px solid var(--sc-hairline);
+    border-radius: var(--sc-r-md);
+    padding: 2rem 2.4rem;
+
+    .mood_faq_summary {
+      font-family: 'Avenir-Roman', sans-serif;
+      font-size: 1.75rem;
+      color: var(--sc-ink);
+      cursor: pointer;
+    }
+
+    .mood_faq_answer {
+      margin-top: 1.2rem;
+      font-size: 1.55rem;
+      color: var(--sc-ink-soft);
+      line-height: 1.62;
+    }
+  }
+}
+
+.mood_dark_packages_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.6rem;
+  margin-top: 4rem;
+
+  @include respond-below(md) {
+    grid-template-columns: 1fr;
+  }
+
+  .mood_dark_pkg_card {
+    background-color: var(--sc-surface);
+    border: 1px solid var(--sc-hairline);
+    border-radius: var(--sc-r-lg);
+    padding: 3rem;
+    box-shadow: var(--sc-e2), var(--sc-edge);
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.4rem;
+
+    .mood_dark_pkg_meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.25rem;
+      color: var(--sc-ink-soft);
+    }
+
+    .mood_dark_pkg_savings {
+      color: $color_base_theme;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .mood_dark_pkg_title {
+      font-family: 'LeGrandRegular-Regular', serif;
+      font-size: 3rem;
+      font-weight: normal;
+      color: var(--sc-ink);
+    }
+
+    .mood_dark_pkg_price {
+      font-size: 2.4rem;
+      color: $color_base_theme;
+    }
+
+    .mood_dark_pkg_list {
+      list-style: disc;
+      padding-left: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      row-gap: 0.7rem;
+      font-size: 1.45rem;
+      color: rgba(245, 239, 234, 0.85);
+      margin-bottom: 1.4rem;
+    }
+
+    .mood_btn_solid {
+      margin-top: auto;
+      width: 100%;
+    }
+  }
+}
+
+.mood_privileges_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3.2rem, 5vw, 7.2rem);
+
+  @include respond-below(md) {
+    grid-template-columns: 1fr;
+  }
+
+  .mood_privilege_block {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.6rem;
+  }
+}
+
+.mood_contact_grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(3.6rem, 6vw, 8.4rem);
+  align-items: start;
+
+  @include respond-below(md) {
+    grid-template-columns: 1fr;
+  }
+
+  .mood_contact_cards {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.8rem;
+    margin-top: 1.6rem;
+  }
+
+  .mood_contact_card {
+    background-color: var(--sc-surface);
+    border: 1px solid var(--sc-hairline);
+    border-radius: var(--sc-r-md);
+    padding: 2.2rem 2.4rem;
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.8rem;
+
+    h3 {
+      font-family: 'LeGrandRegular-Regular', serif;
+      font-size: 2.4rem;
+      font-weight: normal;
+      color: $color_base_theme;
+    }
+
+    p,
+    li {
+      font-size: 1.5rem;
+      color: rgba(245, 239, 234, 0.88);
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      row-gap: 0.4rem;
+    }
+
+    a {
+      color: $color_base_theme;
+      text-decoration: underline;
+    }
+  }
+}
+
+.mood_form_title {
+  margin-bottom: 0.8rem;
+}
+
+.mood_form_sub {
+  margin-bottom: 2.4rem !important;
+}
+
+.consult_select {
+  appearance: auto;
+}
+
+.consult_textarea {
+  resize: vertical;
+  min-height: 9.6rem !important;
+}

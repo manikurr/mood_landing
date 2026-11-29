@@ -3,25 +3,23 @@
   width: 100%;
 
   &_wrapper {
-    min-height: 100vh;
     width: 100%;
-    background-color: #01010a65;
-    z-index: 1;
+    background-color: #0d0a09;
     display: flex;
     align-items: center;
     justify-content: center;
-    position: relative;
 
     &_svg {
       position: absolute;
-      inset: 0;
-      z-index: -1;
+      inset: -8% 0;
+      z-index: 0;
       overflow: hidden;
 
       & img,
       & svg {
         width: 100%;
         height: 100%;
+        max-width: none;
         object-fit: cover;
         display: block;
       }
@@ -29,19 +27,19 @@
 
     &_heading {
       font-family: 'LeGrandRegular-Regular', serif;
-      font-size: 14.5rem;
+      font-size: clamp(5.2rem, 9vw, 12.5rem);
+      line-height: 0.96;
+      letter-spacing: -0.025em;
       color: $color-white;
       font-weight: normal;
       text-align: center;
       padding: 0 2rem;
-
-      @include respond-below(md) {
-        font-size: 8rem;
-      }
-
-      @include respond-below(sm) {
-        font-size: 5.2rem;
-      }
     }
   }
+}
+
+.mood_center_cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 3.2rem;
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   BrowserRouter as Router,
   Navigate,
@@ -7,6 +7,8 @@ import {
   useRoutes,
 } from 'react-router-dom';
 
+import { RitualProvider } from './app/context/RitualContext';
+import useScrollCraft from './app/hooks/useScrollCraft';
 import Landing from './app/sects/_landing';
 import UrbanLux from './app/sects/_urban_lux';
 import Services from './app/sects/_services';
@@ -24,7 +26,7 @@ const ROUTE_TITLES = {
   '/serve': 'Service Menu & Pricing | Mood Studio',
   '/serve/': 'Service Menu & Pricing | Mood Studio',
   '/contact-us': 'Contact Us | Mood Studio',
-  '/booking': 'Book an Appointment | Mood Studio',
+  '/booking': 'Book Appointment | Mood Studio',
 };
 
 const AppRoutes = () => {
@@ -46,6 +48,13 @@ const AppRoutes = () => {
 const AppShell = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const shellRef = useRef(null);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [location.pathname]);
+
+  useScrollCraft(shellRef, [location.pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,7 +76,9 @@ const AppShell = () => {
   const isBookingRoute = location.pathname === '/booking';
 
   return (
-    <div className={isScrolled ? 'mood_landing active' : 'mood_landing'}>
+    <div ref={shellRef} className={isScrolled ? 'mood_landing active' : 'mood_landing'}>
+      <div data-sc-progress aria-hidden="true" />
+      <div className="sc-grain" aria-hidden="true" />
       <a href="#main-content" className="skip_link visually-hidden">
         Skip to main content
       </a>
@@ -84,7 +95,9 @@ const AppShell = () => {
 
 const AppWrapper = () => (
   <Router>
-    <AppShell />
+    <RitualProvider>
+      <AppShell />
+    </RitualProvider>
   </Router>
 );
 

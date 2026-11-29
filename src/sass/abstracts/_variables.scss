@@ -1,14 +1,14 @@
 $color-grey-dark: rgb(223, 223, 223);
-$color-black: #000;
-$color-white: #fff;
+$color-black: #0d0a09;
+$color-white: #f5efea;
 $color_base_theme: #ecae93;
 $color_base_theme_dark: #927466;
 $color_button_accent: #c5b16e;
-$color-text-muted: #595959;
-$color-surface-light: #f4f4f4;
+$color-text-muted: #59534e;
+$color-surface-light: #f6f3ee;
 
 :root {
-  color-scheme: light;
+  /* Mood Studio brand tokens */
   --color-grey-dark: #{$color-grey-dark};
   --color-black: #{$color-black};
   --color-white: #{$color-white};
@@ -17,4 +17,45 @@ $color-surface-light: #f4f4f4;
   --color-button-accent: #{$color_button_accent};
   --color-text-muted: #{$color-text-muted};
   --color-surface-light: #{$color-surface-light};
+
+  /* ScrollCraft 6-role colour floor + 2-family typography floor (scaled to 1rem = 10px root) */
+  --sc-canvas: #0d0a09;
+  --sc-surface: #171210;
+  --sc-ink: #f5efea;
+  --sc-ink-soft: #b9aba0;
+  --sc-accent: #ecae93;
+  --sc-accent-ink: #120d0b;
+
+  --sc-font-display: 'LeGrandRegular-Regular', Georgia, serif;
+  --sc-font-text: 'Avenir-Book', 'Avenir-Roman', system-ui, sans-serif;
+  --sc-font-mono: 'Avenir-Roman', ui-monospace, monospace;
+
+  --sc-t-xs: clamp(1.2rem, 1.15rem + 0.15vw, 1.32rem);
+  --sc-t-sm: clamp(1.4rem, 1.34rem + 0.18vw, 1.52rem);
+  --sc-t-base: clamp(1.6rem, 1.52rem + 0.22vw, 1.8rem);
+  --sc-t-lg: clamp(1.92rem, 1.75rem + 0.5vw, 2.4rem);
+  --sc-t-xl: clamp(2.5rem, 2.15rem + 1.2vw, 3.6rem);
+  --sc-t-2xl: clamp(3.2rem, 2.5rem + 2.4vw, 5.2rem);
+  --sc-t-3xl: clamp(4.2rem, 2.9rem + 4vw, 7.6rem);
+  --sc-t-4xl: clamp(5rem, 3.1rem + 6vw, 10.4rem);
+
+  --sc-1: 0.4rem;
+  --sc-2: 0.8rem;
+  --sc-3: 1.2rem;
+  --sc-4: 1.6rem;
+  --sc-5: 2.4rem;
+  --sc-6: 3.2rem;
+  --sc-7: 4.8rem;
+  --sc-8: 6.4rem;
+  --sc-9: 9.6rem;
+  --sc-10: 12.8rem;
+  --sc-11: 18rem;
+
+  --sc-section: clamp(7.2rem, 9vw, 16rem);
+  --sc-gutter: clamp(2rem, 5vw, 8.4rem);
+  --sc-maxw: 132rem;
+  --sc-r-sm: 6px;
+  --sc-r-md: 12px;
+  --sc-r-lg: 18px;
+  --sc-shadow-color: 18 35% 3%;
 }

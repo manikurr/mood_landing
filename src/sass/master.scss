@@ -9,17 +9,5 @@
 @import 'pages/urban_lux';
 @import 'pages/services';
 @import 'pages/booking';
-@import '~react-image-gallery/styles/scss/image-gallery.scss';
-
-.image-gallery-content .image-gallery-slide .image-gallery-image {
-  max-height: 75vh !important;
-  object-fit: cover !important;
-}
-
-.image-gallery {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: inherit;
-}
+@import 'pages/scrollcraft_experience';
+@import 'pages/product_journeys';

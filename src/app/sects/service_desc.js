@@ -4,62 +4,13 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import Header from '../commons/_header';
 import Footer from '../commons/_footer';
 import svgService from '../../svg_service';
+import { useRitual } from '../context/RitualContext';
+import {
+  SERVICE_CATEGORIES,
+  SERVICE_MENU_ITEMS,
+  STUDIO_PACKAGES,
+} from '../data/studioCatalog';
 import Meet from '../../assets/img/meet.png';
-
-const SERVICE_CATEGORIES = [
-  'Hair Cut',
-  'Hair Styling',
-  'Hair Color',
-  'Hair Treatment',
-  'Barbershop',
-  'Facials',
-  'Nails',
-];
-
-const PRICE_BY_CATEGORY = {
-  'Hair Cut': [
-    { name: 'Precision Cut & Finish', price: 'KES 2,500' },
-    { name: 'Restyle & Blow Dry', price: 'KES 3,500' },
-    { name: 'Trim & Conditioning', price: 'KES 2,000' },
-    { name: 'Fringe / Bangs Sculpt', price: 'KES 1,000' },
-  ],
-  'Hair Styling': [
-    { name: 'Signature Silk Press', price: 'KES 3,000' },
-    { name: 'Bridal & Editorial Updo', price: 'KES 5,500' },
-    { name: 'Extensions Installation', price: 'KES 4,500' },
-    { name: 'Luxury Wash & Blowout', price: 'KES 2,000' },
-  ],
-  'Hair Color': [
-    { name: 'Full Balayage & Gloss', price: 'KES 8,500' },
-    { name: 'Root Touch-Up', price: 'KES 3,500' },
-    { name: 'Dimensional Highlights', price: 'KES 6,500' },
-    { name: 'Toner & Shine Refresh', price: 'KES 2,500' },
-  ],
-  'Hair Treatment': [
-    { name: 'Olaplex Bond Repair', price: 'KES 4,000' },
-    { name: 'Deep Hydration Steam Spa', price: 'KES 2,800' },
-    { name: 'Scalp Detox & Massage', price: 'KES 2,500' },
-    { name: 'Keratin Smoothing Ritual', price: 'KES 9,000' },
-  ],
-  Barbershop: [
-    { name: 'Executive Skin Fade', price: 'KES 1,800' },
-    { name: 'Hot Towel Shave & Facial', price: 'KES 2,500' },
-    { name: 'Beard Sculpt & Conditioning', price: 'KES 1,200' },
-    { name: 'Full Grooming Package', price: 'KES 3,500' },
-  ],
-  Facials: [
-    { name: 'Radiance Glow Facial', price: 'KES 4,500' },
-    { name: 'Deep Pore Purifying Ritual', price: 'KES 4,000' },
-    { name: 'Classic Lash Extensions', price: 'KES 5,000' },
-    { name: 'Brow Lamination & Tint', price: 'KES 2,500' },
-  ],
-  Nails: [
-    { name: 'Gel Builder Manicure', price: 'KES 2,500' },
-    { name: 'Luxury Spa Pedicure', price: 'KES 3,000' },
-    { name: 'Acrylic Sculpted Set', price: 'KES 4,200' },
-    { name: 'Nail Art & Strengthening', price: 'KES 2,000' },
-  ],
-};
 
 const normalizeCategory = (rawCategory) => {
   if (!rawCategory) return 'Hair Styling';
@@ -71,6 +22,8 @@ const normalizeCategory = (rawCategory) => {
 const ServicesDesc = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { selectedServiceIds, selectedServices, toggleServiceId, setServiceIds, clearSuites } =
+    useRitual();
   const [selectedCategory, setSelectedCategory] = useState(() =>
     normalizeCategory(location.state?.from)
   );
@@ -81,14 +34,21 @@ const ServicesDesc = () => {
     }
   }, [location.state?.from]);
 
-  const activePrices = PRICE_BY_CATEGORY[selectedCategory] || PRICE_BY_CATEGORY['Hair Styling'];
+  const activeItems = SERVICE_MENU_ITEMS.filter((item) => item.category === selectedCategory);
+  const totalSelectedPrice = selectedServices.reduce((sum, item) => sum + item.price, 0);
+  const totalSelectedMins = selectedServices.reduce((sum, item) => sum + item.durationMins, 0);
+
+  const handleBookPackage = (pkg) => {
+    setServiceIds(pkg.serviceIds);
+    navigate('/booking');
+  };
 
   return (
     <div className="services desc">
       <Header />
       <main id="main-content" className="services_wrapper">
-        <div className="services_wrapper_header service_desc">
-          <h1 className="services_wrapper_header_subheadings">
+        <div className="services_wrapper_header service_desc" data-sc-spotlight>
+          <h1 className="services_wrapper_header_subheadings" data-sc-in data-sc-stagger="70">
             <span>MOOD HAIR</span>
             <span>EXTENSIONS STUDIO</span>
             <span>FROM KES 850</span>
@@ -98,12 +58,17 @@ const ServicesDesc = () => {
             className="services_wrapper_header_btn"
             onClick={() => navigate('/booking')}
           >
-            Book Now
+            Book Appointment
           </button>
         </div>
 
         {/* Prices & Categories */}
-        <section className="services_wrapper_welcome service_prices_section" aria-labelledby="prices-heading">
+        <section
+          className="services_wrapper_welcome service_prices_section"
+          aria-labelledby="prices-heading"
+          data-sc-in
+          data-sc-stagger="55"
+        >
           <h2 id="prices-heading" className="services_wrapper_welcome_heading">
             OUR PRICES
           </h2>
@@ -130,15 +95,15 @@ const ServicesDesc = () => {
           </ul>
 
           <p className="services_wrapper_welcome_p">
-            We offer a wide range of beauty and grooming services that cater to the unique needs and
-            preferences of every client.
+            Select one or more treatments below to build your custom visit, then continue straight
+            into your preferred specialist and time slot.
           </p>
         </section>
 
-        {/* Price Breakdown */}
+        {/* Interactive Price Breakdown */}
         <section className="services_wrapper_meet" aria-label={`${selectedCategory} price list`}>
           <div className="services_wrapper_meet_wrapper">
-            <div className="member_wrapper">
+            <div className="member_wrapper menu_interactive_grid" data-sc-in data-sc-stagger="70">
               <div className="member">
                 <div className="member_initials">
                   <span className="member_initials_name">Place Where</span>
@@ -146,21 +111,52 @@ const ServicesDesc = () => {
                   <span className="member_initials_name">And Beauty Starts</span>
                 </div>
               </div>
-              <div className="member">
-                <img src={Meet} alt="Mood studio stylist crafting a signature look" loading="lazy" />
+              <div className="member" data-sc-tilt="5">
+                <img
+                  src={Meet}
+                  alt="Mood studio stylist crafting a signature look"
+                  width="640"
+                  height="860"
+                  loading="lazy"
+                />
               </div>
               <div className="member">
-                <ul className="services_quote_list">
-                  {activePrices.map((item) => (
-                    <li key={item.name} className="services_quote_list_l">
-                      <span>{item.name}</span>
-                      <span className="price">{item.price}</span>
-                    </li>
-                  ))}
+                <ul className="services_quote_list sc-nums">
+                  {activeItems.map((item) => {
+                    const isPicked = selectedServiceIds.includes(item.id);
+                    return (
+                      <li
+                        key={item.id}
+                        className={`services_quote_list_l interactive_item${
+                          isPicked ? ' is-picked' : ''
+                        }`}
+                      >
+                        <div className="menu_item_copy">
+                          <div className="menu_item_top">
+                            <span className="menu_item_title">{item.name}</span>
+                            <span className="price">KES {item.price.toLocaleString()}</span>
+                          </div>
+                          <p className="menu_item_desc">{item.description}</p>
+                          <div className="menu_item_meta">
+                            <span>{item.durationMins} mins</span>
+                            <button
+                              type="button"
+                              aria-pressed={isPicked}
+                              className={`menu_pick_btn${isPicked ? ' active' : ''}`}
+                              onClick={() => toggleServiceId(item.id)}
+                            >
+                              {isPicked ? 'Selected' : '+ Select Treatment'}
+                            </button>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
                 <div className="consult_btns quote_cta">
                   <button
                     type="button"
+                    data-sc-magnet="0.22"
                     className="consult_btns btn_primary"
                     onClick={() => navigate('/booking')}
                   >
@@ -173,19 +169,86 @@ const ServicesDesc = () => {
           </div>
         </section>
 
+        {/* Curated Sanctuary Packages */}
+        <section className="menu_packages_section" aria-labelledby="packages-heading">
+          <div className="sc-wrap">
+            <h2 id="packages-heading" className="services_wrapper_welcome_heading">
+              SIGNATURE PACKAGES
+            </h2>
+            <p className="menu_packages_lead">
+              Bundled multi-suite rituals designed for unhurried half-day restoration and bridal
+              preparations.
+            </p>
+            <div className="menu_packages_grid">
+              {STUDIO_PACKAGES.map((pkg) => (
+                <article key={pkg.id} className="menu_package_card">
+                  <div className="menu_package_top">
+                    <span className="menu_package_badge">{pkg.savings}</span>
+                    <span className="menu_package_dur">{pkg.duration}</span>
+                  </div>
+                  <h3 className="menu_package_title">{pkg.title}</h3>
+                  <p className="menu_package_price sc-nums">KES {pkg.price.toLocaleString()}</p>
+                  <ul className="menu_package_list">
+                    {pkg.includes.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    className="menu_package_btn"
+                    onClick={() => handleBookPackage(pkg)}
+                  >
+                    Book This Package
+                  </button>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Studio Overview */}
-        <section className="base_container" aria-labelledby="hair-at-mood-heading">
+        <section
+          className="base_container"
+          aria-labelledby="hair-at-mood-heading"
+          data-sc-in
+          data-sc-stagger="60"
+        >
           <h2 id="hair-at-mood-heading" className="services_wrapper_welcome_heading">
             HAIR AT MOOD
           </h2>
           <p>
-            We offer a wide range of hair services that cater to the unique needs and preferences of
-            every client. Our team of award-winning hair stylists provides the highest quality
-            services, from hair cuts &amp; blow drys, to hair coloring, hair treatments, and hair
-            extensions. We use the latest techniques and best-in-class products to create a flawless
-            finish.
+            Every service on the 14th Floor of GTC Building begins with a diagnostic scalp or skin
+            check, complimentary Kenyan single-origin coffee or hibiscus infusion, and 3-hour
+            validated basement parking. Private curtain-screened suites are available on request.
           </p>
         </section>
+
+        {/* Sticky Ritual Selection Tray */}
+        {selectedServices.length > 0 && (
+          <aside className="ritual_sticky_tray sc-nums" aria-label="Selected treatments summary">
+            <div className="ritual_sticky_info">
+              <strong>
+                {selectedServices.length}{' '}
+                {selectedServices.length === 1 ? 'Treatment' : 'Treatments'} Selected
+              </strong>
+              <span>
+                Approx. {totalSelectedMins} mins &middot; KES {totalSelectedPrice.toLocaleString()}
+              </span>
+            </div>
+            <div className="ritual_sticky_actions">
+              <button type="button" className="ritual_tray_clear" onClick={clearSuites}>
+                Clear
+              </button>
+              <button
+                type="button"
+                className="ritual_tray_book"
+                onClick={() => navigate('/booking')}
+              >
+                Continue to Booking
+              </button>
+            </div>
+          </aside>
+        )}
       </main>
       <Footer />
     </div>

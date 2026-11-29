@@ -1,6 +1,9 @@
 .booking {
+  --sc-ink: #14110e;
+  --sc-ink-soft: #4f4842;
   min-height: 100vh;
-  background-color: $color-white;
+  background-color: $color-surface-light;
+  color: var(--sc-ink);
 
   &_header {
     padding: 3rem 0 2rem;
@@ -111,6 +114,36 @@
     color: $color_base_theme;
     font-weight: normal;
     margin-bottom: 0.6rem;
+  }
+
+  .booking_summary_suites {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.8rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+    &_label {
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 234, 0.72);
+    }
+  }
+
+  .booking_summary_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .booking_summary_tag {
+    font-size: 1.25rem;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    background-color: rgba(236, 174, 147, 0.2);
+    border: 1px solid rgba(236, 174, 147, 0.45);
+    color: $color-white;
   }
 
   .booking_summary_line {

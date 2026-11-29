@@ -1,0 +1,663 @@
+/* ============================================================================
+   Mood Studio — Scroll-Craft Flagship Experience Styles
+   ----------------------------------------------------------------------------
+   Built atop untouched scrollcraft.css + scrollcraft.js.
+   Only transform, opacity, and clip-path animate continuously.
+   ========================================================================== */
+
+.services.sc_experience {
+  background-color: transparent;
+  color: var(--sc-ink);
+
+  .services_wrapper.sc_main {
+    background-color: transparent;
+  }
+}
+
+/* Light-ground subtrees must explicitly restate computed color (taste.md) */
+.services.desc {
+  --sc-ink: #14110e;
+  --sc-ink-soft: #524a43;
+  background-color: $color-surface-light;
+  color: var(--sc-ink);
+}
+
+.mood_kicker {
+  color: $color_base_theme;
+  margin-bottom: 1.4rem;
+}
+
+.mood_btn_solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5rem;
+  padding: 1.3rem 3.2rem;
+  border: none;
+  border-radius: var(--sc-r-md);
+  background-color: $color_base_theme;
+  color: var(--sc-accent-ink);
+  font-family: 'Avenir-Roman', sans-serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: var(--sc-e2), var(--sc-edge);
+  transition: background-color 160ms var(--sc-ease-out), transform 140ms var(--sc-ease-out);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: #f3c1ab;
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.mood_link_cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  padding: 0.4rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid $color_base_theme;
+  color: $color_base_theme;
+  font-family: 'Avenir-Roman', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  width: fit-content;
+  transition: opacity 150ms var(--sc-ease-out), transform 150ms var(--sc-ease-out);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      opacity: 0.82;
+    }
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   ACT 1: 4-Plane Dimensional Sanctuary Hero
+   NOTE: Never set `position` on .mood_hero_stage (preserves .sc-stage sticky!)
+   -------------------------------------------------------------------------- */
+.mood_hero_stage {
+  background-color: #0d0a09;
+
+  .mood_plane {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  /* Plane 1: Far architectural plate */
+  .mood_plane--far {
+    inset: -14% -4%;
+    z-index: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      filter: brightness(0.68) contrast(1.04);
+    }
+  }
+
+  /* Plane 2: Midground brass architectural arcs */
+  .mood_plane--mid {
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.34;
+
+    .mood_hero_rings_svg {
+      width: min(74vw, 76rem);
+      height: auto;
+      fill: none;
+      stroke: $color_button_accent;
+      stroke-width: 1.25;
+      transform: rotate(calc(var(--sc-p, 0) * 18deg));
+    }
+  }
+
+  /* Plane 4: Near foreground portrait plate */
+  .mood_plane--near {
+    right: var(--sc-gutter);
+    bottom: -6vh;
+    z-index: 8;
+    width: clamp(22rem, 23vw, 34rem);
+
+    .mood_hero_portrait_frame {
+      border-radius: var(--sc-r-lg) var(--sc-r-lg) 0 0;
+      overflow: hidden;
+      border: 1px solid rgba(236, 174, 147, 0.3);
+      box-shadow: var(--sc-e3), var(--sc-edge);
+      background-color: #171210;
+
+      img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        display: block;
+      }
+    }
+
+    @media (max-width: 860px) {
+      width: clamp(13rem, 34vw, 18rem);
+      top: 10.5rem;
+      bottom: auto;
+      right: var(--sc-gutter);
+      opacity: 0.88;
+    }
+  }
+
+  .mood_hero_floor {
+    z-index: 9;
+  }
+
+  .mood_hero_copy {
+    max-width: min(68rem, 62vw);
+    bottom: clamp(4.8rem, 11vh, 10rem);
+
+    @media (max-width: 860px) {
+      max-width: none;
+      bottom: 4.2rem;
+    }
+  }
+
+  .mood_hero_heading {
+    color: var(--sc-ink);
+    font-size: var(--sc-t-4xl);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+
+    @media (max-width: 700px) {
+      font-size: var(--sc-t-2xl);
+    }
+  }
+
+  .mood_hero_sub {
+    margin-top: 2rem;
+    color: rgba(245, 239, 234, 0.9);
+    max-width: 44ch;
+  }
+
+  .mood_hero_cta_row {
+    margin-top: 2.8rem;
+  }
+
+  .mood_hero_beat2 {
+    max-width: min(52rem, 48vw);
+    bottom: clamp(6rem, 15vh, 13rem);
+
+    @media (max-width: 860px) {
+      max-width: none;
+    }
+
+    .mood_beat2_line {
+      color: var(--sc-ink);
+    }
+
+    .mood_beat2_sub {
+      margin-top: 1.4rem;
+      color: rgba(245, 239, 234, 0.84);
+    }
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   ACT 2: Asymmetric Chiaroscuro Spread (reduced top padding right after pin)
+   -------------------------------------------------------------------------- */
+.mood_manifesto_section {
+  padding-top: clamp(4rem, 5vw, 7.2rem);
+  padding-bottom: var(--sc-section);
+
+  .mood_manifesto_grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(3.2rem, 5vw, 7.2rem);
+    align-items: center;
+
+    @include respond-below(md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mood_manifesto_copy {
+    h2 {
+      color: var(--sc-ink);
+    }
+  }
+
+  .mood_manifesto_media {
+    border-radius: var(--sc-r-lg);
+    overflow: hidden;
+    box-shadow: var(--sc-e3), var(--sc-edge);
+    border: 1px solid var(--sc-hairline);
+
+    img {
+      width: 100%;
+      height: clamp(28rem, 44vh, 46rem);
+      object-fit: cover;
+      display: block;
+    }
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   ACT 3: Lateral Ritual Suites Rail (pan + tilt + Ritual Thread)
+   -------------------------------------------------------------------------- */
+.mood_pan_stage {
+  display: flex;
+  align-items: center;
+}
+
+.mood_rail {
+  display: flex;
+  align-items: stretch;
+  gap: 3.2rem;
+  padding-inline: var(--sc-gutter);
+  padding-block: 2rem;
+
+  .mood_rail_intro {
+    flex: 0 0 clamp(30rem, 30vw, 42rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    row-gap: 2rem;
+    padding-right: 2rem;
+
+    .mood_rail_heading {
+      color: var(--sc-ink);
+    }
+  }
+
+  .mood_suite_card {
+    flex: 0 0 clamp(31rem, 29vw, 40rem);
+    height: min(68vh, 58rem);
+    position: relative;
+    border-radius: var(--sc-r-lg);
+    overflow: hidden;
+    background-color: var(--sc-surface);
+    border: 1px solid var(--sc-hairline);
+    box-shadow: var(--sc-e2), var(--sc-edge);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    &.is-selected {
+      border-color: $color_base_theme;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      opacity: clamp(0.62, calc(0.62 + var(--sc-p, 0) * 1.1), 1);
+    }
+
+    .mood_suite_media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+      }
+    }
+
+    .mood_suite_body {
+      position: relative;
+      z-index: 2;
+      padding: 2.6rem;
+      display: flex;
+      flex-direction: column;
+      row-gap: 1rem;
+    }
+
+    .mood_suite_price {
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: $color_base_theme;
+    }
+
+    .mood_suite_title {
+      font-family: 'LeGrandRegular-Regular', serif;
+      font-size: 3.2rem;
+      line-height: 1.05;
+      font-weight: normal;
+      color: var(--sc-ink);
+    }
+
+    .mood_suite_note {
+      font-size: 1.45rem;
+      color: rgba(245, 239, 234, 0.84);
+      line-height: 1.5;
+    }
+
+    .mood_suite_actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(245, 239, 234, 0.16);
+    }
+
+    .mood_suite_link {
+      color: var(--sc-ink);
+      background: transparent;
+      border: none;
+      font-family: 'Avenir-Roman', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      min-height: 4.4rem;
+      padding: 0.4rem 0;
+      text-decoration: underline;
+      text-underline-offset: 0.4rem;
+    }
+
+    .mood_ritual_toggle {
+      min-height: 4.4rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: var(--sc-r-md);
+      border: 1px solid rgba(236, 174, 147, 0.48);
+      background-color: rgba(13, 10, 9, 0.72);
+      color: $color_base_theme;
+      font-family: 'Avenir-Roman', sans-serif;
+      font-size: 1.3rem;
+      white-space: nowrap;
+      transition: background-color 150ms var(--sc-ease-out), color 150ms var(--sc-ease-out);
+
+      &.active {
+        background-color: $color_base_theme;
+        color: var(--sc-accent-ink);
+        border-color: $color_base_theme;
+      }
+    }
+  }
+
+  .mood_apothecary_panel {
+    flex: 0 0 clamp(34rem, 36vw, 50rem);
+    height: min(68vh, 58rem);
+    border-radius: var(--sc-r-lg);
+    background-color: var(--sc-surface);
+    border: 1px solid var(--sc-hairline);
+    box-shadow: var(--sc-e2), var(--sc-edge);
+    padding: 2.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    row-gap: 2rem;
+
+    .mood_apothecary_header {
+      display: flex;
+      flex-direction: column;
+      row-gap: 0.8rem;
+    }
+
+    .mood_apothecary_pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 16rem;
+        object-fit: cover;
+        border-radius: var(--sc-r-md);
+        display: block;
+      }
+    }
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   ACT 4: Authored Silence (0.62vh quiet breath before the Peak)
+   -------------------------------------------------------------------------- */
+.mood_silence_act {
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .mood_silence_inner {
+    text-align: center;
+  }
+
+  .mood_silence_whisper {
+    font-family: 'LeGrandItalic-Regular', 'LeGrandRegular-Regular', serif;
+    font-size: var(--sc-t-xl);
+    color: var(--sc-ink-soft);
+    max-width: 36ch;
+    margin-inline: auto;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   ACT 5: THE ENGINEERED PEAK — Scroll-Scrubbed Bond Ritual
+   -------------------------------------------------------------------------- */
+.mood_peak_stage {
+  background-color: #0b0908;
+
+  .mood_peak_media_frame {
+    position: absolute;
+    inset: 0;
+    left: 24%;
+
+    @media (max-width: 860px) {
+      left: 0;
+      bottom: 24%;
+    }
+  }
+
+  /* Column mask keeps left editorial copy on pure obsidian (>12:1 contrast) */
+  .mood_peak_column_mask {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      #0b0908 0%,
+      #0b0908 32%,
+      rgba(11, 9, 8, 0.86) 46%,
+      rgba(11, 9, 8, 0.25) 62%,
+      transparent 76%
+    );
+
+    @media (max-width: 860px) {
+      background: linear-gradient(
+        0deg,
+        #0b0908 0%,
+        #0b0908 28%,
+        rgba(11, 9, 8, 0.78) 46%,
+        transparent 68%
+      );
+    }
+  }
+
+  .mood_peak_copy {
+    max-width: min(56rem, 44vw);
+    bottom: clamp(6rem, 18vh, 16rem);
+
+    @media (max-width: 860px) {
+      max-width: none;
+      bottom: 4rem;
+    }
+
+    .mood_peak_quote {
+      color: var(--sc-ink);
+      line-height: 1.06;
+    }
+
+    .mood_peak_caption {
+      margin-top: 2rem;
+      font-size: 1.5rem;
+      color: var(--sc-ink-soft);
+      letter-spacing: 0.03em;
+    }
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   ACT 6: Studio Telemetry & Private Consultation
+   -------------------------------------------------------------------------- */
+.mood_consult_section {
+  padding-top: clamp(4.8rem, 6vw, 8.8rem);
+
+  .mood_consult_layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(3.6rem, 6vw, 8.4rem);
+    align-items: start;
+
+    @include respond-below(md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mood_facts_strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding-bottom: 3.2rem;
+    border-bottom: 1px solid var(--sc-hairline);
+
+    @include respond-below(xs) {
+      grid-template-columns: 1fr;
+    }
+
+    .mood_fact {
+      display: flex;
+      flex-direction: column;
+      row-gap: 0.4rem;
+    }
+
+    .mood_fact_num {
+      font-family: 'LeGrandRegular-Regular', serif;
+      font-size: var(--sc-t-2xl);
+      line-height: 1;
+      color: $color_base_theme;
+    }
+
+    .mood_fact_label {
+      font-size: 1.35rem;
+      color: var(--sc-ink-soft);
+    }
+  }
+
+  .mood_consult_form_card {
+    background-color: var(--sc-surface);
+    border: 1px solid var(--sc-hairline);
+    border-radius: var(--sc-r-lg);
+    padding: clamp(2.6rem, 4vw, 4.4rem);
+    box-shadow: var(--sc-e2), var(--sc-edge);
+
+    .consult {
+      display: flex;
+      flex-direction: column;
+      row-gap: 2.2rem;
+      width: 100%;
+
+      &_field {
+        display: flex;
+        flex-direction: column;
+        row-gap: 0.6rem;
+      }
+
+      &_label {
+        font-size: 1.4rem;
+        font-family: 'Avenir-Roman', sans-serif;
+        color: var(--sc-ink);
+      }
+
+      &_input {
+        border: 1px solid rgba(245, 239, 234, 0.24);
+        border-radius: var(--sc-r-md);
+        font-size: max(1.6rem, 16px);
+        font-family: 'Avenir-Book', sans-serif;
+        color: var(--sc-ink);
+        padding: 1.2rem 1.4rem;
+        background-color: rgba(13, 10, 9, 0.55);
+        min-height: 4.8rem;
+
+        &::placeholder {
+          color: rgba(185, 171, 160, 0.68);
+        }
+      }
+
+      &_btns {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        column-gap: 1.6rem;
+
+        & .btn_primary {
+          background-color: $color_base_theme;
+          color: var(--sc-accent-ink);
+          font-family: 'Avenir-Roman', sans-serif;
+          font-size: 1.5rem;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          padding: 1.3rem 2.8rem;
+          border-radius: var(--sc-r-md);
+        }
+
+        & svg {
+          width: 3.6rem;
+          height: 3.6rem;
+          fill: $color_base_theme;
+        }
+      }
+
+      &_status {
+        font-size: 1.5rem;
+        font-family: 'Avenir-Roman', sans-serif;
+        color: #d7f3e1;
+        background-color: rgba(38, 88, 56, 0.55);
+        border: 1px solid rgba(130, 212, 160, 0.35);
+        padding: 1.2rem 1.6rem;
+        border-radius: var(--sc-r-md);
+      }
+    }
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   ACT 7: Grounded Sanctuary Arrival & Magnetic Close
+   -------------------------------------------------------------------------- */
+.mood_close_stage {
+  background-color: #0d0a09;
+
+  .mood_close_bg {
+    filter: brightness(0.72);
+  }
+
+  .mood_close_copy {
+    bottom: clamp(6rem, 14vh, 12rem);
+  }
+
+  .mood_close_sub {
+    margin-top: 1.4rem;
+    color: rgba(245, 239, 234, 0.88);
+  }
+
+  .mood_close_cta_wrap {
+    margin-top: 2.8rem;
+  }
+}

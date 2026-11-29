@@ -115,12 +115,28 @@
             list-style: none;
 
             &_li {
-              font-size: 1.3rem;
+              font-size: 1.35rem;
               font-family: 'Avenir-Roman', sans-serif;
+              line-height: 1.65;
             }
           }
         }
       }
     }
   }
+}
+
+.footer_link {
+  color: $color-white;
+  text-decoration: underline;
+  text-underline-offset: 0.35rem;
+  transition: color 150ms var(--sc-ease-out);
+
+  &:hover {
+    color: $color_base_theme;
+  }
+}
+
+.footer_nav_links {
+  row-gap: 0.4rem;
 }

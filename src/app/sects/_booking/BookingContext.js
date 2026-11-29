@@ -1,19 +1,7 @@
 import { createContext, useContext } from 'react';
+import { EXTRA_PRODUCTS, PROMO_CODES } from '../../data/studioCatalog';
 
-export const EXTRA_PRODUCTS = [
-  {
-    id: 'signature-creme',
-    name: 'Signature Creme',
-    subtitle: 'Intensive Silk Moisture Mask',
-    price: 1200,
-  },
-  {
-    id: 'scalp-elixir',
-    name: 'Botanical Scalp Elixir',
-    subtitle: 'Cold-Pressed Argan & Rosemary Oil',
-    price: 1500,
-  },
-];
+export { EXTRA_PRODUCTS, PROMO_CODES };
 
 export const BASE_SERVICE_RATE = 3500;
 
