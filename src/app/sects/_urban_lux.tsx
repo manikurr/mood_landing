@@ -4,7 +4,7 @@ import Header from '../commons/_header';
 import Footer from '../commons/_footer';
 import { useRitual } from '../context/RitualContext';
 import { STUDIO_PACKAGES, StudioPackage } from '../data/studioCatalog';
-import HeroSuites from '../../assets/img/nairobi/hero-suites.webp';
+import HeroSuites from '../../assets/img/webp/asset-2.webp';
 
 const UrbanLux: React.FC = () => {
   const navigate = useNavigate();

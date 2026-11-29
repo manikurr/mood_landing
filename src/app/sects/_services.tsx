@@ -6,60 +6,74 @@ import Footer from '../commons/_footer';
 import { useRitual } from '../context/RitualContext';
 import { SERVICE_MENU_ITEMS } from '../data/studioCatalog';
 
-import HeroSanctuary from '../../assets/img/nairobi/hero-sanctuary.webp';
-import HeroApothecary from '../../assets/img/nairobi/hero-apothecary.webp';
-import HeroSuites from '../../assets/img/nairobi/hero-suites.webp';
-import DisciplineHair from '../../assets/img/nairobi/discipline-hair.webp';
-import DisciplineNails from '../../assets/img/nairobi/discipline-nails.webp';
-import DisciplineDermal from '../../assets/img/nairobi/discipline-dermal.webp';
-import DisciplineBarber from '../../assets/img/nairobi/discipline-barber.webp';
-import ProductBaobab from '../../assets/img/nairobi/product-baobab-elixir.webp';
-import ProductRosehip from '../../assets/img/nairobi/product-rosehip-oil.webp';
-import ProductTsavo from '../../assets/img/nairobi/product-tsavo-clay.webp';
-import ProductCedar from '../../assets/img/nairobi/product-cedar-beard.webp';
+import Asset1 from '../../assets/img/webp/asset-1.webp';
+import Asset2 from '../../assets/img/webp/asset-2.webp';
+import Asset3 from '../../assets/img/webp/asset-3.webp';
+import Asset4 from '../../assets/img/webp/asset-4.webp';
+import LadiesImg from '../../assets/img/webp/ladies.webp';
+import MenImg from '../../assets/img/webp/men.webp';
+import MassageImg from '../../assets/img/webp/massage.webp';
+import MeetImg from '../../assets/img/webp/meet.webp';
+import QuoteImg from '../../assets/img/webp/quote.webp';
+import Prod1 from '../../assets/img/webp/product-1.webp';
+import Prod2 from '../../assets/img/webp/product-2.webp';
 
 const HERO_SLIDES = [
   {
-    id: 'sanctuary',
-    eyebrow: '14th Floor · GTC Westlands, Nairobi, Kenya',
-    titleLead: 'Fourteen floors',
-    titleEmphasis: 'of sunlit calm.',
+    id: 'mirror-gallery',
+    eyebrow: '14th Floor · GTC Tower, Westlands, Nairobi',
+    titleLead: 'Welcome to fourteen floors',
+    titleEmphasis: 'of calm.',
     subtitle:
-      'Kenyan hair couture, nail architecture, dermal care, executive barbering, and highland botanical formulations in one unhurried Nairobi sanctuary.',
-    image: HeroSanctuary,
-    alt: 'Sunlit 14th-floor luxury salon interior at GTC Westlands Nairobi with travertine and brushed brass',
-    primaryLabel: 'Reserve a Session',
+      'Hair couture, nail architecture, dermal care, and executive barbering in one sunlit Nairobi sanctuary.',
+    image: Asset2,
+    alt: 'Mood Studio mirror gallery and styling stations on the 14th floor of GTC Westlands',
+    primaryLabel: 'Book Appointment',
     primaryTo: '/booking',
-    secondaryLabel: 'Explore Service Menu',
+    secondaryLabel: 'Explore Price Menu',
     secondaryTo: '/serve',
   },
   {
-    id: 'apothecary',
-    eyebrow: 'Single-Origin Botanicals · Davines, Olaplex & Keratin',
-    titleLead: 'Botanicals of the',
-    titleEmphasis: 'Kenyan highlands.',
+    id: 'studio-lounge',
+    eyebrow: 'Single-Seat Attention · Private Suites Available',
+    titleLead: 'Leave the street rush',
+    titleEmphasis: 'at the ground floor.',
     subtitle:
-      'Molecular bond repair, sustainable Parma botanicals, and small-batch Kenyan oils curated for hair integrity and effortless gloss.',
-    image: HeroApothecary,
-    alt: 'Sunlit apothecary table with smoked-amber botanical dropper bottles and stoneware jars overlooking Nairobi',
-    primaryLabel: 'View Price Menu',
-    primaryTo: '/serve',
+      'Award-winning stylists, complimentary 3-hour GTC Level B2 parking, and discreet curtain-screened suites tailored to your comfort.',
+    image: Asset1,
+    alt: 'Mood Studio interior lounge overlooking Westlands, Nairobi',
+    primaryLabel: 'Book Appointment',
+    primaryTo: '/booking',
     secondaryLabel: 'Signature Packages',
     secondaryTo: '/urban',
   },
   {
-    id: 'suites',
-    eyebrow: 'Private Suites · Sound-Insulated Travertine & Linen',
-    titleLead: 'Unhurried craft',
-    titleEmphasis: 'in private light.',
+    id: 'nail-sanctuary',
+    eyebrow: 'BIAB Nails · Hair Couture · Dermal & Barbering',
+    titleLead: 'Ready for your',
+    titleEmphasis: 'Transformation?',
     subtitle:
-      'Hijab-friendly curtain-screened suites, buccal facial sculpting, and executive hot-towel grooming served with warm Kericho highland tea.',
-    image: HeroSuites,
-    alt: 'Private sunlit Nairobi dermal and grooming suite with travertine basin and raw linen',
-    primaryLabel: 'Reserve a Session',
-    primaryTo: '/booking',
+      'Transparent KES pricing starting from KES 850, backed by Certified B-Corp Davines, patented Olaplex, and Amazon Keratin.',
+    image: Asset3,
+    alt: 'Mood Studio manicure tables and quilted pedicure thrones',
+    primaryLabel: 'View Price Menu',
+    primaryTo: '/serve',
     secondaryLabel: 'Meet Our Specialists',
     secondaryTo: '/about-us',
+  },
+  {
+    id: 'bond-care',
+    eyebrow: 'Molecular Bond Architecture · Olaplex & Davines',
+    titleLead: 'Beauty doesn\u2019t require sacrifice.',
+    titleEmphasis: 'Beauty needs care.',
+    subtitle:
+      'Led by Creative Hair Director Flani Poetic and our senior roster — unhurried craft paced around long-term hair and skin health.',
+    image: Asset4,
+    alt: 'Mood Studio styling sanctuary on the 14th floor of GTC Westlands',
+    primaryLabel: 'Meet the Team',
+    primaryTo: '/about-us',
+    secondaryLabel: 'Book Appointment',
+    secondaryTo: '/booking',
   },
 ] as const;
 
@@ -68,96 +82,80 @@ const DISCIPLINES = [
     key: 'hair',
     suiteId: 'hair-styling',
     category: 'Hair Styling',
-    name: 'Hair Couture',
-    brief: 'Precision cuts, thermal silk press, dimensional balayage, seamless extensions',
-    note: 'Tension-free braiding, custom color protected by Olaplex bond architecture, and warm steam scalp rituals tailored to every texture.',
-    meta: '60 – 180 min · Private & Daylight Chairs',
-    image: DisciplineHair,
-    alt: 'Editorial hair couture against sunlit fluted travertine',
+    name: 'Hair Styling',
+    priceFrom: 'From KES 2,000',
+    brief: 'Precision cuts, silk press, dimensional balayage, and custom extensions',
+    note: 'Honoring the unique structure, porosity, and rhythm of every client with Olaplex bond protection and Davines botanicals.',
+    meta: '60 - 180 min · Daylight & Private Chairs',
+    image: LadiesImg,
+    alt: 'Natural textured curl styling at Mood Studio',
   },
   {
     key: 'nails',
     suiteId: 'nails',
     category: 'Nails',
-    name: 'Nail Architecture',
-    brief: 'Russian cuticle work, BIAB builder gel, botanical throne pedicures',
-    note: 'Precision Russian e-file preparation, breathable builder gel overlays, and warm mineral stone hand and foot therapy.',
-    meta: '45 – 90 min · Panorama Nail Bar',
-    image: DisciplineNails,
-    alt: 'Sheer architectural manicure on warm travertine stone',
+    name: 'Nails',
+    priceFrom: 'From KES 2,000',
+    brief: 'BIAB builder gel architecture, sculpted sets, and botanical pedicure thrones',
+    note: 'Russian cuticle care, strengthening builder overlays for natural nail growth, and restorative mineral pedicures.',
+    meta: '45 - 90 min · Quilted Pedicure Sanctuary',
+    image: Asset3,
+    alt: 'Mood Studio manicure tables and quilted pedicure sanctuary',
   },
   {
-    key: 'dermal',
+    key: 'facials',
     suiteId: 'facials',
     category: 'Facials',
-    name: 'Dermal Care & Brows',
-    brief: 'Enzyme radiance facials, brow lamination, featherlight cashmere lashes',
-    note: 'Bespoke lymphatic sculpting paired with melanin-safe clinical actives and soothing botanical infusions inside sound-insulated suites.',
-    meta: '45 – 90 min · Private Dermal Suites',
-    image: DisciplineDermal,
-    alt: 'Sunlit travertine dermal treatment basin and warm brass spout',
+    name: 'Eyelashes / Eyebrows',
+    priceFrom: 'From KES 2,500',
+    brief: 'Brow lamination, cashmere lash extensions, and candlelit dermal rituals',
+    note: 'Vitamin C enzyme radiance facials, ultrasonic deep pore care, architectural brow lamination, and featherlight lash sets.',
+    meta: '45 - 90 min · Candlelit Dermal Suites',
+    image: MassageImg,
+    alt: 'Candlelit skin and spa therapy at Mood Studio',
   },
   {
-    key: 'barber',
+    key: 'barbershop',
     suiteId: 'barbershop',
     category: 'Barbershop',
-    name: 'Executive Barbering',
-    brief: 'Precision skin fades, beard architecture, eucalyptus hot-towel steam',
-    note: 'Master-level scissor and clipper geometry, straight-razor detailing, and cold-pressed cedarwood conditioning.',
-    meta: '30 – 80 min · Executive Grooming Wing',
-    image: DisciplineBarber,
-    alt: 'Bespoke cream leather and brushed-brass executive barber chair',
+    name: 'Barbershop',
+    priceFrom: 'From KES 1,200',
+    brief: 'Executive skin fades, hot-towel shaves, and conditioning beard craft',
+    note: 'Scissor-over-comb precision, eucalyptus three-towel shaves, cold stone pore sealing, and argan-cedarwood beard care.',
+    meta: '30 - 80 min · Executive Grooming Chair',
+    image: MenImg,
+    alt: 'Hot-towel executive barbershop ritual at Mood Studio',
   },
 ] as const;
 
-const APOTHECARY_ITEMS = [
+const PRODUCT_LINE = [
   {
-    id: 'baobab-elixir',
-    category: 'hair',
-    origin: 'Makueni & Lamu',
-    name: 'Rift Valley Baobab & Moringa Elixir',
-    volume: '50 ml',
-    desc: 'Cold-pressed baobab seed oil and moringa for weightless braid sheen, scalp calm, and silk-press luster.',
-    price: 5800,
-    image: ProductBaobab,
+    id: 'davines-botanicals',
+    origin: 'Parma, Italy · Certified B-Corp',
+    name: 'Davines Sustainable Botanicals',
+    volume: 'In-Studio & Take-Home',
+    desc: 'Roucou oil OI All In One Milk, NOUNOU nourishing masks, and ammonia-free Vibrachrom color engineered for weightless gloss and thermal protection.',
+    priceLabel: 'Take-home from KES 2,800',
+    image: Prod1,
+    alt: 'Davines sustainable hair care collection at Mood Studio',
   },
   {
-    id: 'rosehip-oil',
-    category: 'skin',
-    origin: 'Mt. Kenya & Samburu',
-    name: 'Mt. Kenya Rosehip & Frankincense Oil',
-    volume: '30 ml',
-    desc: 'High-altitude rosehip seed oil macerated with wild-harvested Samburu frankincense resin for overnight barrier luminosity.',
-    price: 7400,
-    image: ProductRosehip,
-  },
-  {
-    id: 'tsavo-clay',
-    category: 'skin',
-    origin: 'Tsavo & Kericho',
-    name: 'Tsavo Red Clay & Kericho Tea Mask',
-    volume: '100 g',
-    desc: 'Iron-rich Tsavo mineral clay milled with antioxidant Kericho highland green tea in a reusable stoneware vessel.',
-    price: 4900,
-    image: ProductTsavo,
-  },
-  {
-    id: 'cedar-beard',
-    category: 'grooming',
-    origin: 'Aberdare Highlands',
-    name: 'Aberdare Cedarwood & Marula Oil',
-    volume: '50 ml',
-    desc: 'Cold-pressed marula, highland cedarwood, and crisp eucalyptus notes crafted for razor-calm skin and soft beards.',
-    price: 4500,
-    image: ProductCedar,
+    id: 'keratin-olaplex',
+    origin: 'Molecular Bond & Silk Repair',
+    name: 'Amazon Keratin Protein + Caviar & Olaplex',
+    volume: 'Salon Ritual & No.3 Home Care',
+    desc: 'Formaldehyde-free frizz discipline lasting up to 12 weeks paired with patented Olaplex disulfide bond reconstruction for resilient, mirror-shine lengths.',
+    priceLabel: 'Take-home from KES 3,600',
+    image: Prod2,
+    alt: 'Amazon Keratin Detox Revive and Protein + Caviar therapy at Mood Studio',
   },
 ] as const;
 
 const RITUAL_TAB_MAP = [
   { key: 'hair', label: 'Hair', categories: ['Hair Styling', 'Hair Cut', 'Hair Treatment'] },
   { key: 'nails', label: 'Nails', categories: ['Nails'] },
-  { key: 'dermal', label: 'Dermal', categories: ['Facials'] },
-  { key: 'barber', label: 'Barber', categories: ['Barbershop'] },
+  { key: 'dermal', label: 'Facials & Brows', categories: ['Facials'] },
+  { key: 'barber', label: 'Barbershop', categories: ['Barbershop'] },
 ] as const;
 
 const Services: React.FC = () => {
@@ -167,7 +165,6 @@ const Services: React.FC = () => {
   const [slideIdx, setSlideIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [activeDisciplineKey, setActiveDisciplineKey] = useState<string>('hair');
-  const [apothecaryFilter, setApothecaryFilter] = useState<string>('all');
   const [ritualTabKey, setRitualTabKey] = useState<string>('hair');
   const [consultSubmitted, setConsultSubmitted] = useState(false);
 
@@ -183,10 +180,6 @@ const Services: React.FC = () => {
   const activeDiscipline =
     DISCIPLINES.find((d) => d.key === activeDisciplineKey) || DISCIPLINES[0];
   const isDisciplineAdded = selectedSuites.includes(activeDiscipline.suiteId);
-
-  const visibleProducts = APOTHECARY_ITEMS.filter(
-    (p) => apothecaryFilter === 'all' || p.category === apothecaryFilter
-  );
 
   const activeRitualGroup =
     RITUAL_TAB_MAP.find((t) => t.key === ritualTabKey) || RITUAL_TAB_MAP[0];
@@ -205,14 +198,14 @@ const Services: React.FC = () => {
       <Header />
 
       <main id="main-content">
-        {/* ACT 1: DIMENSIONAL SUNLIT HERO CAROUSEL */}
-        <section className="hero" aria-label="MOOD 14th Floor Sanctuary Highlights">
+        {/* ACT 1: REAL SHOP INTERIOR HERO SLIDESHOW */}
+        <section className="hero" aria-label="Mood Studio 14th Floor Sanctuary Slideshow">
           <div className="hero-bg">
             <img
               src={activeSlide.image}
               alt={activeSlide.alt}
-              width={1376}
-              height={768}
+              width={1920}
+              height={1080}
               fetchpriority="high"
             />
           </div>
@@ -248,7 +241,7 @@ const Services: React.FC = () => {
             </div>
 
             <div className="hero-controls-plinth">
-              <nav className="hero-markers" aria-label="Choose hero slide">
+              <nav className="hero-markers" aria-label="Choose studio slide">
                 {HERO_SLIDES.map((s, idx) => (
                   <button
                     key={s.id}
@@ -293,58 +286,58 @@ const Services: React.FC = () => {
           </div>
         </section>
 
-        {/* ACT 2: SUNLIT TRAVERTINE PHILOSOPHY SPREAD */}
-        <section className="section-light" aria-labelledby="philosophy-heading">
+        {/* ACT 2: SUNLIT TRAVERTINE PHILOSOPHY SPREAD (ORIGINAL MANIFESTO + REAL PHOTOS) */}
+        <section className="section-light" aria-labelledby="craft-heading">
           <div className="container philosophy-grid">
             <div>
-              <p className="eyebrow">14th Floor Sanctuary &middot; Westlands</p>
-              <h2 id="philosophy-heading" className="section-heading">
-                Crafted in Nairobi. Rooted in Kenyan <em>light, stone, and flora.</em>
+              <p className="eyebrow">Place Where Your Health &amp; Beauty Starts</p>
+              <h2 id="craft-heading" className="section-heading">
+                Unhurried craft, tailored to every <em>strand.</em>
               </h2>
               <p className="lead-body">
-                MOOD was conceived as an architectural counterpoint to the pace of Westlands.
-                Fourteen floors up, highland daylight sweeps across fluted travertine, acoustic
-                stillness softens the city below, and every visit begins with a warm Kericho
-                highland tea infusion.
+                We offer a wide range of hair and beauty rituals that honor the unique structure,
+                porosity, and rhythm of every client. From precision cuts and silk blowouts to
+                dimensional color, extensions, and restorative scalp therapy, every chair is paced
+                around care rather than volume.
               </p>
               <p className="secondary-body">
-                From precision cuts and silk blowouts to Olaplex bond architecture, BIAB nail craft,
-                and private curtain-screened suites, every chair is paced around care rather than
-                volume.
+                Pause for one breath. Every strand remembers how it was treated — which is why every
+                appointment on the 14th floor opens with a diagnostic consultation and unhurried
+                attention.
               </p>
 
               <dl className="sanctuary-notes">
                 <div>
-                  <dt>Formulation Provenance</dt>
-                  <dd>Davines Parma botanicals, Olaplex bond builders, Amazon Keratin</dd>
+                  <dt>Verified Formulation Houses</dt>
+                  <dd>Davines sustainable botanicals, Olaplex bond builders, Amazon Keratin</dd>
                 </div>
                 <div>
-                  <dt>Sanctuary Atmosphere</dt>
-                  <dd>Equatorial daylight, 3-hour GTC Level B2 parking, private suites</dd>
+                  <dt>14th-Floor Hospitality</dt>
+                  <dd>3-hour validated GTC Level B2 parking &amp; private hijab-friendly suites</dd>
                 </div>
               </dl>
 
-              <button type="button" className="link-action" onClick={() => navigate('/about-us')}>
-                Meet Our Master Specialists
+              <button type="button" className="link-action" onClick={() => navigate('/serve')}>
+                Explore Full Price Menu
               </button>
             </div>
 
             <div className="philosophy-media">
               <figure className="editorial-frame editorial-frame--primary">
                 <img
-                  src={DisciplineDermal}
-                  alt="Warm travertine basin with sunlit water and brushed brass spout inside MOOD"
-                  width={896}
-                  height={1200}
+                  src={MeetImg}
+                  alt="Editorial braided styling crafted by Mood Studio"
+                  width={868}
+                  height={1168}
                   loading="lazy"
                 />
               </figure>
               <figure className="editorial-frame editorial-frame--overlap">
                 <img
-                  src={DisciplineNails}
-                  alt="Manicured hands resting on warm travertine beside botanical oil"
-                  width={896}
-                  height={1200}
+                  src={QuoteImg}
+                  alt="Warm sunlight illuminating healthy skin and eyes at Mood Studio"
+                  width={1400}
+                  height={620}
                   loading="lazy"
                 />
               </figure>
@@ -352,23 +345,23 @@ const Services: React.FC = () => {
           </div>
         </section>
 
-        {/* ACT 3: FOUR DISCIPLINES INTERACTIVE ATELIER INDEX */}
-        <section className="section-dark" aria-labelledby="disciplines-heading">
+        {/* ACT 3: FOUR DEDICATED SUITES (INTERACTIVE ATELIER INDEX WITH REAL STUDIO PHOTOS) */}
+        <section className="section-dark" aria-labelledby="transformation-heading">
           <div className="container">
             <div className="disciplines-header">
-              <h2 id="disciplines-heading" className="section-heading section-heading--light">
-                Four disciplines.
+              <h2 id="transformation-heading" className="section-heading section-heading--light">
+                Ready for your
                 <br />
-                <em>One roof.</em>
+                <em>Transformation?</em>
               </h2>
               <p className="body-dark-soft">
-                Select a discipline to explore the craft, atmosphere, and add it directly to your
-                booking ritual tray.
+                Explore our four dedicated suites on the 14th floor. Add any discipline to weave it
+                straight into your personal booking ritual in the header.
               </p>
             </div>
 
             <div className="disciplines-layout">
-              <div className="disciplines-list" role="tablist" aria-label="Sanctuary Disciplines">
+              <div className="disciplines-list" role="tablist" aria-label="Studio Suites">
                 {DISCIPLINES.map((disc) => {
                   const isActive = disc.key === activeDiscipline.key;
                   return (
@@ -381,7 +374,9 @@ const Services: React.FC = () => {
                       onClick={() => setActiveDisciplineKey(disc.key)}
                     >
                       <span className="discipline-name">{disc.name}</span>
-                      <span className="discipline-brief">{disc.brief}</span>
+                      <span className="discipline-brief">
+                        {disc.priceFrom} &middot; {disc.brief}
+                      </span>
                     </button>
                   );
                 })}
@@ -392,8 +387,8 @@ const Services: React.FC = () => {
                   <img
                     src={activeDiscipline.image}
                     alt={activeDiscipline.alt}
-                    width={896}
-                    height={1200}
+                    width={1280}
+                    height={1414}
                     loading="lazy"
                   />
                 </div>
@@ -418,7 +413,7 @@ const Services: React.FC = () => {
                           navigate('/serve', { state: { from: activeDiscipline.category } })
                         }
                       >
-                        View Menu
+                        View More
                       </button>
                     </div>
                   </div>
@@ -428,51 +423,34 @@ const Services: React.FC = () => {
           </div>
         </section>
 
-        {/* ACT 4: KENYAN APOTHECARY SHOWCASE (SUNLIT TRAVERTINE) */}
-        <section className="section-light" aria-labelledby="apothecary-heading">
+        {/* ACT 4: OUR PRODUCT LINE + FLANI POETIC EDITORIAL QUOTE (SUNLIT TRAVERTINE) */}
+        <section className="section-light" aria-labelledby="products-heading">
           <div className="container">
             <div className="section-header-row">
               <div>
-                <p className="eyebrow">Small-Batch Studio Formulations</p>
-                <h2 id="apothecary-heading" className="section-heading">
-                  The MOOD <em>Apothecary</em>
+                <p className="eyebrow">Molecular Bond &amp; Botanical Care</p>
+                <h2 id="products-heading" className="section-heading">
+                  Our Product <em>Line</em>
                 </h2>
                 <p className="secondary-body">
-                  Single-origin Kenyan botanicals and professional salon rituals curated for
-                  in-studio pickup on the 14th floor.
+                  Formulated with Davines sustainable botanicals, patented Olaplex bond repair, and
+                  Amazon Keratin Protein + Caviar therapy.
                 </p>
               </div>
-
-              <div className="tab-strip" role="tablist" aria-label="Filter apothecary formulations">
-                {[
-                  { id: 'all', label: 'All' },
-                  { id: 'hair', label: 'Hair & Scalp' },
-                  { id: 'skin', label: 'Skin & Clay' },
-                  { id: 'grooming', label: 'Grooming' },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={apothecaryFilter === tab.id}
-                    className={`tab-btn${apothecaryFilter === tab.id ? ' is-active' : ''}`}
-                    onClick={() => setApothecaryFilter(tab.id)}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
+              <button type="button" className="link-action" onClick={() => navigate('/about-us')}>
+                Our Hygiene &amp; Formulation Standards
+              </button>
             </div>
 
             <div className="product-grid">
-              {visibleProducts.map((product) => (
+              {PRODUCT_LINE.map((product) => (
                 <article key={product.id} className="product-card">
                   <div className="product-media">
                     <img
                       src={product.image}
-                      alt={product.name}
-                      width={896}
-                      height={1200}
+                      alt={product.alt}
+                      width={700}
+                      height={480}
                       loading="lazy"
                     />
                     <span className="product-origin">{product.origin}</span>
@@ -480,19 +458,17 @@ const Services: React.FC = () => {
                   <div className="product-body">
                     <div className="product-head">
                       <h3>{product.name}</h3>
-                      <span className="product-volume tabular">{product.volume}</span>
+                      <span className="product-volume">{product.volume}</span>
                     </div>
                     <p className="product-desc">{product.desc}</p>
                     <div className="product-footer">
-                      <span className="product-price tabular">
-                        KES {product.price.toLocaleString()}
-                      </span>
+                      <span className="product-price tabular">{product.priceLabel}</span>
                       <button
                         type="button"
                         className="btn-dark"
                         onClick={() => navigate('/booking')}
                       >
-                        Reserve in Studio
+                        Add in Booking Extras
                       </button>
                     </div>
                   </div>
@@ -500,15 +476,30 @@ const Services: React.FC = () => {
               ))}
             </div>
 
-            <div className="apothecary-assurance">
-              <span>M-Pesa Express &amp; Card</span>
-              <span>Davines &middot; Olaplex &middot; Amazon Keratin</span>
-              <span>Complimentary 14F GTC Pickup</span>
+            <div
+              className="apothecary-assurance"
+              style={{ marginTop: '3.5rem', flexDirection: 'column', alignItems: 'flex-start', gap: '0.5rem' }}
+            >
+              <blockquote
+                style={{
+                  margin: 0,
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'clamp(1.6rem, 2.8vw, 2.35rem)',
+                  fontStyle: 'italic',
+                  fontWeight: 400,
+                  textTransform: 'none',
+                  letterSpacing: '-0.01em',
+                  color: 'var(--ink-dark)',
+                }}
+              >
+                &ldquo;Beauty doesn&rsquo;t require sacrifice. Beauty needs care.&rdquo;
+              </blockquote>
+              <span>Hair Stylist Flani Poetic &middot; Patented Olaplex &amp; Davines Rituals</span>
             </div>
           </div>
         </section>
 
-        {/* ACT 5: SIGNATURE RITUALS MENU (OBSIDIAN EDITORIAL) */}
+        {/* ACT 5: SIGNATURE RITUALS QUICK MENU (OBSIDIAN EDITORIAL) */}
         <section className="section-dark" aria-labelledby="rituals-heading">
           <div className="container">
             <div className="section-header-row">
@@ -517,8 +508,8 @@ const Services: React.FC = () => {
                   Signature <em>Rituals</em>
                 </h2>
                 <p className="body-dark-soft">
-                  Transparent timing and KES pricing. Every appointment includes a Kericho highland
-                  tea welcome and private consultation.
+                  Transparent timing and KES pricing. Every appointment includes complimentary Kenyan
+                  single-origin coffee or hibiscus infusion and 3-hour GTC parking.
                 </p>
               </div>
 
@@ -571,33 +562,32 @@ const Services: React.FC = () => {
           </div>
         </section>
 
-        {/* ACT 6: PRIVATE CONSULTATION & STUDIO FACTS (SUNLIT TRAVERTINE) */}
+        {/* ACT 6: VERIFIED STUDIO FACTS & PRIVATE CONSULTATION (SUNLIT TRAVERTINE) */}
         <section className="section-light" aria-labelledby="consult-heading">
           <div className="container cards-grid-2">
             <div>
               <div className="facts-row tabular">
                 <div className="fact-item">
-                  <strong>14F</strong>
-                  <span>GTC Westlands</span>
+                  <strong>14</strong>
+                  <span>Floor, GTC Westlands</span>
                 </div>
                 <div className="fact-item">
                   <strong>KES 850</strong>
-                  <span>Starting Touch-Up</span>
+                  <span>Express Touch-Ups</span>
                 </div>
                 <div className="fact-item">
-                  <strong>7 Days</strong>
-                  <span>Open Weekly</span>
+                  <strong>7</strong>
+                  <span>Days Open Weekly</span>
                 </div>
               </div>
 
-              <p className="eyebrow">Private Pre-Visit Brief</p>
+              <p className="eyebrow">Speak With Our Senior Team</p>
               <h2 id="consult-heading" className="section-heading">
                 In need of a <em>consultation?</em>
               </h2>
               <p className="secondary-body">
-                Speak with Hair Stylist Flani Poetic and our senior team to plan custom color,
-                seamless extensions, bridal suites, or dermal therapy before arriving on the 14th
-                floor.
+                Speak with our senior stylists and aestheticians to plan a custom color, extension,
+                nail, or dermal care session before your visit.
               </p>
             </div>
 
@@ -624,6 +614,15 @@ const Services: React.FC = () => {
                   />
                 </div>
                 <div className="field">
+                  <label htmlFor="consult-phone">Mobile / WhatsApp (optional)</label>
+                  <input
+                    id="consult-phone"
+                    name="phone"
+                    type="tel"
+                    placeholder="+254 7XX XXX XXX"
+                  />
+                </div>
+                <div className="field">
                   <label htmlFor="consult-topic">Consultation Focus</label>
                   <select
                     id="consult-topic"
@@ -642,12 +641,12 @@ const Services: React.FC = () => {
                   </select>
                 </div>
                 <button type="submit" className="btn-primary btn-full">
-                  Send Consultation Request
+                  Send Request
                 </button>
                 {consultSubmitted && (
                   <p className="form-status" role="status">
-                    Thank you. Our Westlands concierge team will reach out shortly to coordinate
-                    your consultation.
+                    Thank you! Our concierge team will reach out shortly to schedule your
+                    consultation.
                   </p>
                 )}
               </form>

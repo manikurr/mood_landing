@@ -10,7 +10,7 @@ import {
   STUDIO_PACKAGES,
   StudioPackage,
 } from '../data/studioCatalog';
-import HeroApothecary from '../../assets/img/nairobi/hero-apothecary.webp';
+import HeroApothecary from '../../assets/img/webp/ladies.webp';
 
 interface LocationState {
   from?: string;

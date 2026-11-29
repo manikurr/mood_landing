@@ -1,5 +1,6 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
+import logo from '../../assets/img/webp/logo.webp';
 import { STUDIO_INFO } from '../data/studioCatalog';
 
 const Footer: React.FC = () => {
@@ -10,20 +11,20 @@ const Footer: React.FC = () => {
       <section className="closing-sanctuary" aria-label="Visit and reservation details">
         <div className="container closing-grid">
           <div className="closing-statement">
-            <p className="eyebrow">GTC Office Tower &middot; Westlands, Nairobi</p>
+            <p className="eyebrow">14th Floor, GTC Tower &middot; Westlands, Nairobi</p>
             <h2 className="closing-title">
-              Step out of the elevator.
+              Your chair is waiting
               <br />
-              <em>Leave the city behind.</em>
+              <em>at sunset.</em>
             </h2>
             <button type="button" className="btn-primary" onClick={() => navigate('/booking')}>
-              Reserve a Session
+              Book Appointment
             </button>
           </div>
 
           <div className="closing-details">
             <div className="detail-block">
-              <h3>Location</h3>
+              <h3>Sanctuary Location</h3>
               <p>
                 {STUDIO_INFO.floor}
                 <br />
@@ -58,10 +59,10 @@ const Footer: React.FC = () => {
                   <NavLink to="/urban">Packages &amp; Bridal Suites</NavLink>
                 </li>
                 <li>
-                  <NavLink to="/about-us">Specialists &amp; FAQ</NavLink>
+                  <NavLink to="/about-us">Meet Our Specialists &amp; FAQ</NavLink>
                 </li>
                 <li>
-                  <NavLink to="/contact-us">Directions &amp; Inquiry</NavLink>
+                  <NavLink to="/contact-us">Directions &amp; Event Inquiry</NavLink>
                 </li>
               </ul>
             </div>
@@ -71,8 +72,13 @@ const Footer: React.FC = () => {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span className="footer-brand">MOOD &middot; NAIROBI, KENYA</span>
-          <span>&copy; 2026 MOOD Studio. 14th Floor, GTC Westlands.</span>
+          <NavLink to="/" className="brand-mark" aria-label="Mood Studio Home">
+            <img src={logo} alt="MOOD Studio" className="footer-logo" width={84} height={24} />
+          </NavLink>
+          <span>
+            HAIR &middot; NAILS &middot; MAKEUP &middot; SKIN &middot; BARBER &middot; 14th Floor,
+            GTC Westlands
+          </span>
         </div>
       </footer>
     </>

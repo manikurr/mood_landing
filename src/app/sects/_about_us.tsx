@@ -9,9 +9,30 @@ import {
   STUDIO_SPECIALISTS,
 } from '../data/studioCatalog';
 
-import HeroApothecary from '../../assets/img/nairobi/hero-apothecary.webp';
-import ProductTsavo from '../../assets/img/nairobi/product-tsavo-clay.webp';
-import ProductCedar from '../../assets/img/nairobi/product-cedar-beard.webp';
+import Asset1 from '../../assets/img/webp/asset-1.webp';
+import Asset2 from '../../assets/img/webp/asset-2.webp';
+import Asset3 from '../../assets/img/webp/asset-3.webp';
+import Asset5 from '../../assets/img/webp/asset-5.webp';
+import Prod1 from '../../assets/img/webp/product-1.webp';
+import Prod2 from '../../assets/img/webp/product-2.webp';
+
+const SHOP_GALLERY = [
+  {
+    src: Asset2,
+    title: 'The Mirror Gallery',
+    caption: 'Daylight-calibrated styling chairs for true color and extension blending.',
+  },
+  {
+    src: Asset1,
+    title: '14th-Floor Reception & Lounge',
+    caption: 'Acoustic calm above Westlands with single-origin Kenyan coffee and hibiscus tea.',
+  },
+  {
+    src: Asset3,
+    title: 'Manicure & Pedicure Sanctuary',
+    caption: 'BIAB nail architecture tables and quilted botanical pedicure thrones.',
+  },
+] as const;
 
 const About: React.FC = () => {
   const navigate = useNavigate();
@@ -28,13 +49,14 @@ const About: React.FC = () => {
     <div>
       <Header />
       <main id="main-content">
+        {/* Real Shop Hero */}
         <section className="page-hero">
           <div className="hero-bg">
             <img
-              src={HeroApothecary}
-              alt="MOOD Studio interior apothecary and skyline lounge"
-              width={1376}
-              height={768}
+              src={Asset5}
+              alt="Inside Mood Studio on the 14th floor of GTC Tower Westlands"
+              width={1920}
+              height={1080}
               fetchpriority="high"
             />
           </div>
@@ -48,20 +70,59 @@ const About: React.FC = () => {
               <h1 className="hero-title">
                 About Mood <em>Studio</em>
               </h1>
-              <p className="hero-subtitle">{STUDIO_INFO.privateSuiteNote}</p>
+              <p className="hero-subtitle">
+                Designed above the Westlands skyline, Mood Studio unites hair couture, BIAB nail
+                architecture, barrier-first dermal therapy, and executive barbering in a calm,
+                sunlit sanctuary. {STUDIO_INFO.privateSuiteNote}
+              </p>
               <div className="hero-cta-row">
                 <button
                   type="button"
                   className="btn-primary"
                   onClick={() => navigate('/booking')}
                 >
-                  Reserve a Session
+                  Book Appointment
                 </button>
               </div>
             </div>
           </div>
         </section>
 
+        {/* Real Interior Gallery Strip */}
+        <section className="section-light" aria-labelledby="gallery-heading">
+          <div className="container">
+            <div className="section-header-row">
+              <div>
+                <p className="eyebrow">Inside GTC Floor 14</p>
+                <h2 id="gallery-heading" className="section-heading">
+                  Step inside <em>our studio.</em>
+                </h2>
+              </div>
+              <p className="secondary-body">
+                Real views of our styling chairs, reception lounge, and quilted pedicure sanctuary in
+                Westlands, Nairobi.
+              </p>
+            </div>
+
+            <div className="cards-grid-3">
+              {SHOP_GALLERY.map((photo) => (
+                <article key={photo.title} className="product-card">
+                  <div className="product-media" style={{ aspectRatio: '4 / 3' }}>
+                    <img src={photo.src} alt={photo.title} width={1920} height={1080} loading="lazy" />
+                  </div>
+                  <div className="product-body">
+                    <div className="product-head">
+                      <h3>{photo.title}</h3>
+                    </div>
+                    <p className="product-desc">{photo.caption}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Master Specialists Roster */}
         <section className="section-dark" aria-labelledby="team-heading">
           <div className="container">
             <div className="section-header-row">
@@ -72,8 +133,9 @@ const About: React.FC = () => {
                 </h2>
               </div>
               <p className="body-dark-soft">
-                Every chair at Mood Studio is led by a senior specialist trained in textured,
-                coiled, relaxed, and European hair structures plus clinical nail and dermal care.
+                Every chair at Mood Studio is led by a senior craftsperson trained in textured,
+                relaxed, coiled, and European hair structures as well as clinical nail and dermal
+                hygiene.
               </p>
             </div>
 
@@ -104,12 +166,13 @@ const About: React.FC = () => {
           </div>
         </section>
 
+        {/* Clean Formulations & Hospital-Grade Sterilization (Real Product Photos) */}
         <section className="section-light" aria-labelledby="standards-heading">
           <div className="container philosophy-grid">
             <div>
-              <p className="eyebrow">Clean Formulations &amp; Hygiene</p>
+              <p className="eyebrow">Apothecary &amp; Clinical Standards</p>
               <h2 id="standards-heading" className="section-heading">
-                Botanical discipline &amp; <em>hospital-grade sterilization.</em>
+                Clean Formulations &amp; <em>Hospital-Grade Sterilization</em>
               </h2>
               <p className="lead-body">
                 We partner exclusively with Certified B-Corp Davines sustainable botanicals from
@@ -128,19 +191,19 @@ const About: React.FC = () => {
             <div className="philosophy-media">
               <figure className="editorial-frame editorial-frame--primary">
                 <img
-                  src={ProductTsavo}
-                  alt="Stoneware clay vessel on warm travertine"
-                  width={896}
-                  height={1200}
+                  src={Prod1}
+                  alt="Davines botanical hair care collection at Mood Studio"
+                  width={700}
+                  height={467}
                   loading="lazy"
                 />
               </figure>
               <figure className="editorial-frame editorial-frame--overlap">
                 <img
-                  src={ProductCedar}
-                  alt="Cedarwood and marula oil bottle with brushed brass cap"
-                  width={896}
-                  height={1200}
+                  src={Prod2}
+                  alt="Amazon Keratin Protein and Caviar treatment at Mood Studio"
+                  width={1920}
+                  height={528}
                   loading="lazy"
                 />
               </figure>
@@ -148,6 +211,7 @@ const About: React.FC = () => {
           </div>
         </section>
 
+        {/* FAQ Accordion */}
         <section className="section-dark" aria-labelledby="faq-heading">
           <div className="container">
             <p className="eyebrow">Before You Arrive</p>

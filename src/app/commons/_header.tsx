@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import logo from '../../assets/img/webp/logo.webp';
 import { useRitual } from '../context/RitualContext';
 import { STUDIO_INFO } from '../data/studioCatalog';
 
@@ -35,15 +36,8 @@ const Header: React.FC = () => {
   return (
     <>
       <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
-        <NavLink to="/" className="brand-mark" aria-label="MOOD Kenya Home">
-          <span className="brand-word">M</span>
-          <span className="brand-monogram" aria-hidden="true">
-            <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
-              <circle cx="8" cy="7" r="5.6" stroke="currentColor" strokeWidth="1.15" />
-              <circle cx="18" cy="7" r="5.6" stroke="currentColor" strokeWidth="1.15" />
-            </svg>
-          </span>
-          <span className="brand-word">D</span>
+        <NavLink to="/" className="brand-mark" aria-label="Mood Studio Home">
+          <img src={logo} alt="MOOD Studio" className="brand-logo" width={104} height={30} />
         </NavLink>
 
         <nav className="site-nav" aria-label="Primary">
@@ -76,7 +70,7 @@ const Header: React.FC = () => {
             className="btn-header-reserve"
             onClick={() => navigate('/booking')}
           >
-            Reserve a Session
+            Book Appointment
           </button>
 
           <button
@@ -108,7 +102,7 @@ const Header: React.FC = () => {
         >
           <div className="menu-drawer-panel">
             <div className="menu-dialog-top">
-              <span className="menu-dialog-label">MOOD &middot; 14F GTC Westlands</span>
+              <img src={logo} alt="MOOD Studio" className="footer-logo" width={84} height={24} />
               <button
                 type="button"
                 className="dialog-close"
@@ -136,7 +130,7 @@ const Header: React.FC = () => {
                 Visit &amp; Concierge
               </NavLink>
               <NavLink to="/booking" onClick={() => setShowMenu(false)}>
-                Reserve a Session
+                Book Appointment
               </NavLink>
             </nav>
 
@@ -149,7 +143,7 @@ const Header: React.FC = () => {
                   navigate('/booking');
                 }}
               >
-                Reserve a Session
+                Book Appointment
               </button>
               <p className="menu-dialog-contact">
                 {STUDIO_INFO.floor}, {STUDIO_INFO.neighborhood} &middot; {STUDIO_INFO.phone}

@@ -2,39 +2,42 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import AppWrapper from './App';
 
-describe('Mood Studio Nairobi UI & Product Journeys', () => {
+describe('Mood Studio Nairobi UI & Authentic Content Journeys', () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.history.pushState({}, '', '/');
   });
 
-  test('renders sunlit hero carousel, four disciplines index, apothecary showcase, and consultation form', () => {
+  test('renders real MOOD logo, real shop hero slideshow, four suites, product line, and consultation form', () => {
     render(<AppWrapper />);
 
+    expect(screen.getAllByAltText('MOOD Studio').length).toBeGreaterThanOrEqual(1);
     expect(
-      screen.getByRole('heading', { name: /fourteen floors of sunlit calm\./i })
+      screen.getByRole('heading', { name: /welcome to fourteen floors of calm\./i })
     ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /four disciplines\./i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /the mood apothecary/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /ready for your transformation\?/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /our product line/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/full name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/consultation focus/i)).toBeInTheDocument();
 
-    // Advance hero slideshow
+    // Advance hero slideshow to real shop lounge slide
     fireEvent.click(screen.getByRole('button', { name: /next slide/i }));
     expect(
-      screen.getByRole('heading', { name: /botanicals of the kenyan highlands\./i })
+      screen.getByRole('heading', { name: /leave the street rush at the ground floor\./i })
     ).toBeInTheDocument();
   });
 
-  test('switches disciplines, weaves suites into Header Ritual badge, and carries itemized rates into /booking', () => {
+  test('switches suites, weaves selections into Header Ritual badge, and carries itemized rates into /booking', () => {
     render(<AppWrapper />);
 
-    // Add Hair Couture (KES 3,000)
+    // Add Hair Styling (KES 3,000)
     fireEvent.click(screen.getByRole('button', { name: /\+ add to ritual/i }));
 
-    // Switch to Nail Architecture and add (KES 2,500)
-    fireEvent.click(screen.getByRole('tab', { name: /nail architecture/i }));
+    // Switch to Nails and add (KES 2,500)
+    fireEvent.click(screen.getByRole('tab', { name: /nails.*from kes 2,000/i }));
     fireEvent.click(screen.getByRole('button', { name: /\+ add to ritual/i }));
 
     const ritualHeaderBtn = screen.getByRole('button', {
@@ -78,10 +81,11 @@ describe('Mood Studio Nairobi UI & Product Journeys', () => {
     expect(screen.getAllByText('KES 2,500').length).toBeGreaterThan(0);
   });
 
-  test('deep-links specialist selection from /about-us directly into /booking', () => {
+  test('shows real shop gallery on /about-us and deep-links specialist selection into /booking', () => {
     window.history.pushState({}, '', '/about-us');
     render(<AppWrapper />);
 
+    expect(screen.getByRole('heading', { name: /step inside our studio\./i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /meet our master specialists/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /frequently asked questions/i })).toBeInTheDocument();
 

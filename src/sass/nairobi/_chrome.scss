@@ -29,19 +29,26 @@
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 0.08rem;
-  font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--ink-light);
+  text-decoration: none;
 }
 
-.brand-monogram {
-  display: inline-flex;
-  align-items: center;
-  margin-inline: 0.02rem 0.1rem;
-  color: var(--accent-dark);
+.brand-logo {
+  height: 30px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transition: opacity 180ms var(--ease-out);
+
+  &:hover {
+    opacity: 0.88;
+  }
+}
+
+.footer-logo {
+  height: 24px;
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .site-nav {

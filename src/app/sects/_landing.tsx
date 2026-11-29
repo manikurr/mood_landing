@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from '../commons/_header';
 import Footer from '../commons/_footer';
-import HeroSanctuary from '../../assets/img/nairobi/hero-sanctuary.webp';
+import HeroSanctuary from '../../assets/img/webp/asset-4.webp';
 
 const Landing: React.FC = () => {
   const navigate = useNavigate();

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Header from '../commons/_header';
 import Footer from '../commons/_footer';
 import { STUDIO_INFO } from '../data/studioCatalog';
-import HeroSanctuary from '../../assets/img/nairobi/hero-sanctuary.webp';
+import HeroSanctuary from '../../assets/img/webp/asset-1.webp';
 
 const Contact: React.FC = () => {
   const navigate = useNavigate();
