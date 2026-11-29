@@ -1,23 +1,22 @@
+import Header from '../commons/_header';
+import heroBackdrop from '../../assets/img/asset-4.png';
 
-import svgService from '../../svg_service';
-import Header from '../commons/_header'
-import UrbanLux from './_urban_lux';
-const Landing = () => {
-  return <>
-        <div className="landing">
-        <Header />
-        <div className="landing_wrapper">
-          <div className="landing_wrapper_svg">
-          {svgService.landing_1}
-          </div>
-        <h1 className="landing_wrapper_heading">
-          Relax in Luxury
-        </h1>
-        </div>
-        </div>
-
-    </>
-  
-}
+const Landing = () => (
+  <div className="landing">
+    <Header />
+    <main id="main-content" className="landing_wrapper">
+      <div className="landing_wrapper_svg">
+        <img
+          src={heroBackdrop}
+          alt=""
+          width="1920"
+          height="1080"
+          {...{ fetchpriority: 'high' }}
+        />
+      </div>
+      <h1 className="landing_wrapper_heading">Relax in Luxury</h1>
+    </main>
+  </div>
+);
 
 export default Landing;

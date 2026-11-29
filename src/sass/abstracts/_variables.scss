@@ -1,6 +1,20 @@
-$color-grey-dark:rgb(223, 223, 223);
-$color-black:#000;
-$color-white:#fff;
-$color_base_theme:#ecae93;
-$color_base_theme_dark:#927466;
-$color_button_accent: #C5B16E
+$color-grey-dark: rgb(223, 223, 223);
+$color-black: #000;
+$color-white: #fff;
+$color_base_theme: #ecae93;
+$color_base_theme_dark: #927466;
+$color_button_accent: #c5b16e;
+$color-text-muted: #595959;
+$color-surface-light: #f4f4f4;
+
+:root {
+  color-scheme: light;
+  --color-grey-dark: #{$color-grey-dark};
+  --color-black: #{$color-black};
+  --color-white: #{$color-white};
+  --color-base-theme: #{$color_base_theme};
+  --color-base-theme-dark: #{$color_base_theme_dark};
+  --color-button-accent: #{$color_button_accent};
+  --color-text-muted: #{$color-text-muted};
+  --color-surface-light: #{$color-surface-light};
+}

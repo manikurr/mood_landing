@@ -1,79 +1,153 @@
-import { useEffect, useState } from 'react';
-import svgService from '../../../svg_service'
-import { NavLink } from 'react-router-dom';
-import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
-import 'react-tabs/style/react-tabs.css';
+import { useState } from 'react';
+import { useBooking } from './BookingContext';
 
+const Checkout = () => {
+  const { guests, selectedDate, selectedTime, totalAmount } = useBooking();
+  const [bookingConfirmed, setBookingConfirmed] = useState(false);
 
-const  Checkout = () => {
-    const [showMenu, setShowMenu] = useState(0)
-    const [showServices, setshowServices] = useState(0)
-   
-    return (
-        <div className="checkout">
-                       <div className="people_wrapper">
-     <h3 className="people_wrapper_heading">
-     Checkout Details
-     </h3>  
-     <p className="people_wrapper_p">
-     Total for your Booking on <strong>17 August: <span>KES 12,300 </span></strong>
-     </p>
+  const handleCheckoutSubmit = (event) => {
+    event.preventDefault();
+    setBookingConfirmed(true);
+  };
 
-<Details />
-     
+  const formattedDate = selectedDate || 'your selected date';
 
-   
-      
-        <button className="button_next">
-            Continue
-        </button>
-     </div>
- 
-        </div>
-    )
-}
+  return (
+    <div className="checkout">
+      <div className="people_wrapper">
+        <h2 className="people_wrapper_heading">Checkout Details</h2>
+        <p className="people_wrapper_p">
+          Total for {guests} {guests === 1 ? 'guest' : 'guests'} on{' '}
+          <strong>
+            {formattedDate} at {selectedTime}:{' '}
+            <span>KES {totalAmount.toLocaleString()}</span>
+          </strong>
+        </p>
+
+        <form onSubmit={handleCheckoutSubmit} className="checkout_form">
+          <div className="form_details">
+            <div className="form_details_grid_cont">
+              <div className="form_details_container">
+                <label htmlFor="checkout-first-name" className="form_details_container_label">
+                  First Name
+                </label>
+                <input
+                  type="text"
+                  id="checkout-first-name"
+                  name="firstName"
+                  autoComplete="given-name"
+                  required
+                  className="form_details_container_input"
+                />
+              </div>
+              <div className="form_details_container">
+                <label htmlFor="checkout-last-name" className="form_details_container_label">
+                  Last Name
+                </label>
+                <input
+                  type="text"
+                  id="checkout-last-name"
+                  name="lastName"
+                  autoComplete="family-name"
+                  required
+                  className="form_details_container_input"
+                />
+              </div>
+            </div>
+
+            <div className="form_details_grid_cont">
+              <div className="form_details_container">
+                <label htmlFor="checkout-email" className="form_details_container_label">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  id="checkout-email"
+                  name="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  required
+                  className="form_details_container_input"
+                />
+              </div>
+              <div className="form_details_container">
+                <label htmlFor="checkout-phone" className="form_details_container_label">
+                  Mobile Number
+                </label>
+                <input
+                  type="tel"
+                  id="checkout-phone"
+                  name="phone"
+                  autoComplete="tel"
+                  inputMode="tel"
+                  required
+                  className="form_details_container_input"
+                />
+              </div>
+            </div>
+
+            <div className="form_details_container">
+              <label htmlFor="checkout-promo" className="form_details_container_label">
+                Promo Code / Discount (optional)
+              </label>
+              <input
+                type="text"
+                id="checkout-promo"
+                name="promoCode"
+                autoCorrect="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                className="form_details_container_input"
+              />
+            </div>
+
+            <div className="form_details_container checkbox_row">
+              <input
+                type="checkbox"
+                id="checkout-sms-reminders"
+                name="smsReminders"
+                defaultChecked
+                className="form_details_container_checkbox"
+              />
+              <label htmlFor="checkout-sms-reminders" className="form_details_container_label">
+                Send me SMS &amp; email appointment reminders
+              </label>
+            </div>
+
+            <div className="form_details_container checkbox_row">
+              <input
+                type="checkbox"
+                id="checkout-cancellation-policy"
+                name="acceptPolicy"
+                required
+                className="form_details_container_checkbox"
+              />
+              <label
+                htmlFor="checkout-cancellation-policy"
+                className="form_details_container_label"
+              >
+                I agree to the studio booking &amp; 24-hour rescheduling policy
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" className="button_next">
+            Confirm Booking (KES {totalAmount.toLocaleString()})
+          </button>
+
+          {bookingConfirmed && (
+            <p className="booking_confirmation" role="status">
+              Your appointment request for {formattedDate} at {selectedTime} has been received! Check
+              your email for confirmation details.
+            </p>
+          )}
+        </form>
+      </div>
+    </div>
+  );
+};
+
 export default Checkout;
-
-
-const Details = () =>{
-    return(
-        <div className="form_details">
-        <div className="form_details_grid_cont">
-            <div className="form_details_container">
-                <label htmlFor="name" className="form_details_container_label">First Name</label>
-                <input type="text" className="form_details_container_input" />
-            </div>
-            <div className="form_details_container">
-                <label htmlFor="name" className="form_details_container_label">Last Name</label>
-                <input type="text" className="form_details_container_input" />
-            </div>
-        </div> 
-        <div className="form_details_grid_cont">
-            <div className="form_details_container">
-                <label htmlFor="name" className="form_details_container_label">Email Address</label>
-                <input type="text" className="form_details_container_input" />
-            </div>
-            <div className="form_details_container">
-                <label htmlFor="name" className="form_details_container_label">Mobile Number</label>
-                <input type="text" className="form_details_container_input" />
-            </div>
-        </div>
-        <div className="form_details_container">
-                <label htmlFor="name" className="form_details_container_label">Promo Code/Discount</label>
-                <input type="text" className="form_details_container_input" />
-            </div>
-
-
-            <div className="form_details_container">
-                <input type='checkbox' className="form_details_container_input" />
-                <label htmlFor="name" className="form_details_container_label">Promo Code/Discount</label>
-            </div>
-
-            <div className="form_details_container">
-                <input type="checkbox" className="form_details_container_input" />
-                <label htmlFor="name" className="form_details_container_label">Promo Code/Discount</label>
-            </div>
-
-        </div>
-    )
-}

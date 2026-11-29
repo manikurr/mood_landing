@@ -1,38 +1,47 @@
 .landing {
-    height: 100vh;
+  min-height: 100vh;
+  width: 100%;
+
+  &_wrapper {
+    min-height: 100vh;
     width: 100%;
-    &_wrapper {
-        height: inherit;
-        width: inherit;
-        background-color: #01010a65;
-        z-index: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        // background-image: url(../../assets/img/4Asset.svg);
-        // filter: blur(8px);
-        // -webkit-filter: blur(8px);
-        // height: 100%;
-        &_svg {
-            position: absolute;
-            height: 100vh;
-            width: 100vw;
-            z-index: -1;
-            overflow: hidden;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            & svg {
-                // height: inherit;
-                // width: inherit;
-            }
-        }
-        &_heading {
-            font-family: LeGrandRegular-Regular;
-            font-size: 14.5rem;
-            color: #fff;
-            font-weight: normal;
-        }
+    background-color: #01010a65;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    &_svg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+
+      & img,
+      & svg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
     }
+
+    &_heading {
+      font-family: 'LeGrandRegular-Regular', serif;
+      font-size: 14.5rem;
+      color: $color-white;
+      font-weight: normal;
+      text-align: center;
+      padding: 0 2rem;
+
+      @include respond-below(md) {
+        font-size: 8rem;
+      }
+
+      @include respond-below(sm) {
+        font-size: 5.2rem;
+      }
+    }
+  }
 }

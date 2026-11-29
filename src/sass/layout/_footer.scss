@@ -1,118 +1,126 @@
 .footer {
-    background-color: #000;
-    height: 33vh;
+  background-color: $color-black;
+  min-height: 33vh;
+
+  @include respond-below(sm) {
+    min-height: auto;
+  }
+
+  &_wrapper {
+    min-height: 30vh;
+    background-color: #595959;
+    padding: 3rem 10vw;
+
     @include respond-below(sm) {
-        height: auto;
+      min-height: auto;
+      padding: 3rem 4vw;
+      width: 100%;
     }
-    &_wrapper {
-        height: 30vh;
-        background-color: #707070;
-        padding: 0 10vw;
-        padding-top: 2rem;
-        // @media (min-width: 767px) and (max-height: 620px) {
-        //     padding-top: unset;
-        // }
-        @include respond-below(sm) {
-            height: auto;
-            padding: 0 4vw;
-            padding-top: 3rem;
-            width: 100%;
-        }
-        &_container {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-            column-gap: 5rem;
-            @include respond-below(sm) {
-                grid-template-columns: 1fr 1fr;
-                column-gap: 3rem;
-                row-gap: 2rem;
-                place-content: center;
-                padding: 1rem 0rem 4rem 0;
+
+    &_container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 5rem;
+
+      @include respond-below(sm) {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 3rem;
+        row-gap: 2.5rem;
+        place-content: center;
+        padding: 1rem 0 4rem 0;
+      }
+
+      &_cont {
+        display: flex;
+        flex-direction: column;
+        color: $color-white;
+        padding: 0 1rem;
+
+        &_name {
+          font-family: 'LeGrandRegular-Regular', serif;
+          font-size: 3.5rem;
+          text-transform: uppercase;
+
+          & span {
+            &:first-child {
+              margin-left: 0;
             }
-            &_cont {
-                display: flex;
-                flex-direction: column;
-                color: #fff;
-                padding: 0 1rem;
-                &_name {
-                    font-family: LeGrandRegular-Regular;
-                    font-size: 3.5rem;
-                    text-transform: uppercase;
-                    & span {
-                        &:first-child {
-                            margin-left: 0rem;
-                        }
-                        &:last-child {
-                            margin-left: -1.5rem;
-                        }
-                    }
-                }
-                &_services_ul {
-                    display: flex;
-                    flex-direction: row;
-                    column-gap: 1rem;
-                    margin: unset !important;
-                    padding: unset !important;
-                    list-style: none;
-                    margin-top: -1rem !important;
-                    margin-left: 0.6rem !important;
-                    &_li {
-                        position: relative;
-                        display: flex;
-                        align-items: center;
-                        justify-content: start;
-                        font-family: Saudagar;
-                        font-size: 1.2rem;
-                        &::before {
-                            background-color: #fff;
-                            content: "";
-                            height: 0.5rem;
-                            width: 0.5rem;
-                            position: absolute;
-                            left: -.75rem;
-                            border-radius: 50%;
-                        }
-                    }
-                }
-                &_p {
-                    font-size: 1.6rem;
-                    font-family: Avenir-Roman;
-                    margin-top: 2rem;
-                }
-                &_address_icon {
-                    margin-top: 1rem;
-                    display: flex;
-                    // justify-content: center;
-                    & svg {
-                        width: 3rem;
-                        height: 3rem;
-                        fill: #fff;
-                    }
-                }
-                &_h6 {
-                    font-family: Avenir-Roman;
-                    font-size: 2rem;
-                    font-weight: unset;
-                    text-align: left;
-                    border-bottom: 1px solid $color_base_theme;
-                    width: fit-content;
-                    margin-bottom: 1rem;
-                    @media (min-width: 767px) and (max-height: 620px) {
-                        margin-bottom: unset;
-                    }
-                }
-                &_address {
-                    &_ul {
-                        display: flex;
-                        flex-direction: column;
-                        list-style: none;
-                        &_li {
-                            font-size: 1.3rem;
-                            font-family: Avenir-Roman;
-                        }
-                    }
-                }
+            &:last-child {
+              margin-left: -1.5rem;
             }
+          }
         }
+
+        &_services_ul {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          column-gap: 1.2rem;
+          row-gap: 0.4rem;
+          list-style: none;
+          margin-top: -0.6rem;
+          margin-left: 0.8rem;
+
+          &_li {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            font-family: 'Saudagar', serif;
+            font-size: 1.2rem;
+
+            &::before {
+              background-color: $color-white;
+              content: '';
+              height: 0.5rem;
+              width: 0.5rem;
+              position: absolute;
+              left: -0.75rem;
+              border-radius: 50%;
+            }
+          }
+        }
+
+        &_p {
+          font-size: 1.6rem;
+          font-family: 'Avenir-Roman', sans-serif;
+          margin-top: 2rem;
+        }
+
+        &_address_icon {
+          margin-top: 1rem;
+          display: flex;
+
+          & svg {
+            width: 3rem;
+            height: 3rem;
+            fill: $color-white;
+          }
+        }
+
+        &_h6 {
+          font-family: 'Avenir-Roman', sans-serif;
+          font-size: 2rem;
+          font-weight: normal;
+          text-align: left;
+          border-bottom: 1px solid $color_base_theme;
+          width: fit-content;
+          margin-bottom: 1rem;
+        }
+
+        &_address {
+          &_ul {
+            display: flex;
+            flex-direction: column;
+            list-style: none;
+
+            &_li {
+              font-size: 1.3rem;
+              font-family: 'Avenir-Roman', sans-serif;
+            }
+          }
+        }
+      }
     }
+  }
 }

@@ -1,54 +1,76 @@
 .landing_lux {
-    height: 100vh;
-    width: 100vw;
-    &_wrapper {
-        height: inherit;
-        width: inherit;
-        display: flex;
-        position: relative;
-        background-color: rgb(1 1 10 / 54%);
-        &_img {
-            position: absolute;
-            height: inherit;
-            width: inherit;
-            z-index: -1;
-            overflow: hidden;
-            & svg {
-                position: inherit;
-                width: 100vw;
-                left: 0;
-                right: 0;
-            }
-        }
-        &_container {
-            width: 50%;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            row-gap: 1.5rem;
-            margin-left: 5%;
-            &_heading {
-                font-family: LeGrandRegular-Regular;
-                font-size: 7.5rem;
-                color: #fff;
-                font-weight: normal;
-            }
-            &_p {
-                font-family: LeGrandRegular-Regular;
-                font-size: 2.5rem;
-                color: #fff;
-                font-weight: normal;
-            }
-            &_btn {
-                color: $color_base_theme;
-                border: none;
-                border-bottom: 1px solid $color_base_theme;
-                font-family: LeGrandRegular-Regular;
-                width: fit-content;
-                font-size: 3rem;
-                background-color: unset;
-            }
-        }
+  min-height: 100vh;
+  width: 100%;
+
+  &_wrapper {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    position: relative;
+    background-color: rgba(1, 1, 10, 0.54);
+
+    &_img {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+
+      & img,
+      & svg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
     }
+
+    &_container {
+      width: 50%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      row-gap: 1.5rem;
+      margin-left: 5%;
+      padding: 10rem 0 4rem;
+
+      @include respond-below(md) {
+        width: 85%;
+      }
+
+      &_heading {
+        font-family: 'LeGrandRegular-Regular', serif;
+        font-size: 7.5rem;
+        color: $color-white;
+        font-weight: normal;
+
+        @include respond-below(sm) {
+          font-size: 4.8rem;
+        }
+      }
+
+      &_p {
+        font-family: 'LeGrandRegular-Regular', serif;
+        font-size: 2.5rem;
+        color: $color-white;
+        font-weight: normal;
+
+        @include respond-below(sm) {
+          font-size: 1.9rem;
+        }
+      }
+
+      &_btn {
+        color: $color_base_theme;
+        border: none;
+        border-bottom: 1px solid $color_base_theme;
+        font-family: 'LeGrandRegular-Regular', serif;
+        width: fit-content;
+        font-size: 3rem;
+        background-color: transparent;
+        min-height: 4.4rem;
+        padding: 0.4rem 0;
+      }
+    }
+  }
 }

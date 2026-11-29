@@ -1,87 +1,97 @@
 @font-face {
-    font-family: "Avenir-Black";
-    src: url("../../assets/fonts/Avenir-Black.otf");
+  font-family: 'Avenir-Black';
+  src: url('../../assets/fonts/Avenir-Black.otf') format('opentype');
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "Avenir-Book";
-    src: url("../../assets/fonts/Avenir-Book.otf");
+  font-family: 'Avenir-Book';
+  src: url('../../assets/fonts/Avenir-Book.otf') format('opentype');
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "Avenir-Roman";
-    src: url("../../assets/fonts/Avenir-Roman.otf");
+  font-family: 'Avenir-Roman';
+  src: url('../../assets/fonts/Avenir-Roman.otf') format('opentype');
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "LeGrandBold-Regular";
-    src: url("../../assets/fonts/LeGrandBold-Regular.otf");
+  font-family: 'LeGrandBold-Regular';
+  src: url('../../assets/fonts/LeGrandBold-Regular.otf') format('opentype');
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "LeGrandBold-Regular";
-    src: url("../../assets/fonts/LeGrandCapital-Regular.otf");
+  font-family: 'LeGrandCapital-Regular';
+  src: url('../../assets/fonts/LeGrandCapital-Regular.otf') format('opentype');
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "LeGrandCapital-Regular";
-    src: url("../../assets/fonts/LeGrandCapital-Regular.otf");
+  font-family: 'LeGrandItalic-Regular';
+  src: url('../../assets/fonts/LeGrandItalic-Regular.otf') format('opentype');
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "LeGrandItalic-Regular";
-    src: url("../../assets/fonts/LeGrandItalic-Regular.otf");
+  font-family: 'LeGrandLigatures-Regular';
+  src: url('../../assets/fonts/LeGrandLigatures-Regular.otf') format('opentype');
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "LeGrandLigatures-Regular";
-    src: url("../../assets/fonts/LeGrandLigatures-Regular.otf");
+  font-family: 'LeGrandRegular-Regular';
+  src: url('../../assets/fonts/LeGrandRegular-Regular.otf') format('opentype');
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "LeGrandRegular-Regular";
-    src: url("../../assets/fonts/LeGrandRegular-Regular.otf");
-}
-
-@font-face {
-    font-family: "Saudagar";
-    src: url("../../assets/fonts/Saudagar.ttf");
+  font-family: 'Saudagar';
+  src: url('../../assets/fonts/Saudagar.ttf') format('truetype');
+  font-display: swap;
 }
 
 .sub_heading {
-    font-family: LeGrandRegular-Regular;
-    font-size: 5rem;
-    color: $color_base_theme_dark;
-    font-weight: unset;
-    text-align: center;
-    @include respond-below(sm) {
-        font-size: 3.5rem;
-    }
-    &.white {
-        color: #fff;
-    }
+  font-family: 'LeGrandRegular-Regular', serif;
+  font-size: 5rem;
+  color: $color_base_theme_dark;
+  font-weight: normal;
+  text-align: center;
+
+  @include respond-below(sm) {
+    font-size: 3.5rem;
+  }
+
+  &.white {
+    color: $color-white;
+  }
 }
 
 .p_content {
-    font-size: 1.7rem;
-    font-family: Avenir-Book;
-    color: #707070;
-    font-weight: unset;
-    width: 50vw;
-    text-align: center;
-    margin: 2rem 0;
-    &.white {
-        color: #fff;
-    }
+  font-size: 1.7rem;
+  font-family: 'Avenir-Book', sans-serif;
+  color: #707070;
+  font-weight: normal;
+  width: 50vw;
+  text-align: center;
+  margin: 2rem 0;
+
+  &.white {
+    color: $color-white;
+  }
 }
 
 .btn_primary {
-    color: #fff;
-    border: none;
-    font-family: LeGrandRegular-Regular;
-    width: fit-content;
-    font-size: 2rem;
-    border-radius: .5rem;
-    display: flex;
-    text-align: center;
+  color: $color-white;
+  border: none;
+  font-family: 'LeGrandRegular-Regular', serif;
+  width: fit-content;
+  font-size: 2rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 4.4rem;
 }
