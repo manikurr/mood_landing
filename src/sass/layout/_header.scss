@@ -1,242 +1,294 @@
-.mood_header {
-  width: 100%;
+/* ==========================================================================
+   MOOD NAIROBI HEADER — Frosted Obsidian, Interlocking Monogram, Sharp Brass
+   ========================================================================== */
+.site-header {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 100;
-
-  &_menu {
-    width: 100%;
-    height: 7.6rem;
-
-    &_wrapper {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      height: inherit;
-      justify-content: space-between;
-      padding: 0 var(--sc-gutter);
-      background: linear-gradient(
-        to bottom,
-        rgba(13, 10, 9, 0.84) 0%,
-        rgba(13, 10, 9, 0.45) 68%,
-        transparent 100%
-      );
-      backdrop-filter: blur(8px);
-
-      &_logo {
-        height: inherit;
-        display: flex;
-        align-items: center;
-        z-index: 4;
-
-        & img {
-          width: 9.6rem;
-          height: auto;
-          display: block;
-        }
-      }
-
-      &_service {
-        font-size: 1.6rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        font-family: 'Avenir-Roman', sans-serif;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      &_menu {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        &_span {
-          font-size: 1.5rem;
-          letter-spacing: 0.1em;
-          font-family: 'Avenir-Roman', sans-serif;
-          color: $color-white;
-          text-transform: uppercase;
-
-          @include respond-below(xs) {
-            display: none;
-          }
-        }
-
-        &_btn {
-          border: none;
-          background-color: transparent;
-          cursor: pointer;
-          color: $color_base_theme;
-          min-height: 4.4rem;
-          min-width: 4.4rem;
-          padding: 0.4rem 0.8rem;
-          transition: opacity 150ms var(--sc-ease-out), transform 150ms var(--sc-ease-out);
-
-          &:active {
-            transform: scale(0.97);
-          }
-
-          & svg {
-            height: 2.6rem;
-            width: 2.6rem;
-            fill: currentColor;
-          }
-
-          &.close {
-            z-index: 4;
-            color: $color_base_theme;
-            font-family: 'Saudagar', serif;
-            font-size: 3.8rem;
-            line-height: 1;
-          }
-
-          &.header_services,
-          &.header_menu_trigger {
-            display: flex;
-            align-items: center;
-            column-gap: 0.8rem;
-          }
-        }
-      }
-    }
-  }
-}
-
-.mood_header_actions {
+  right: 0;
+  z-index: 60;
   display: flex;
   align-items: center;
-  column-gap: 2rem;
+  justify-content: space-between;
+  padding: 1.35rem var(--gutter);
+  color: var(--ink-light);
+  transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out),
+    padding 220ms var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
 
-  @include respond-below(sm) {
-    column-gap: 0.8rem;
+.mood_landing.active .site-header,
+.site-header.is-scrolled {
+  background-color: rgba(14, 13, 11, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--hairline-dark);
+  padding-block: 0.95rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.08rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-light);
+  text-decoration: none;
+}
+
+.brand-monogram {
+  display: inline-flex;
+  align-items: center;
+  margin-inline: 0.02rem 0.1rem;
+  color: var(--accent-dark);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.site-nav a {
+  font-family: var(--font-text);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 234, 0.84);
+  text-decoration: none;
+  transition: color 160ms var(--ease-out);
+
+  &:hover,
+  &.active {
+    color: var(--accent-dark);
   }
 }
 
-/* Signature Move: The Interlocking Mood Eclipse & Live Ritual Thread */
-.mood_eclipse_cluster {
+.header-actions {
   display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.btn-bag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--hairline-dark);
+  color: var(--ink-light);
+  padding: 0.58rem 0.95rem;
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-text);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out),
+    transform 120ms var(--ease-out);
+
+  &:hover {
+    border-color: var(--accent-dark);
+    color: var(--accent-dark);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.bag-count {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  z-index: 4;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding-inline: 0.3rem;
+  background-color: var(--accent-dark);
+  color: var(--accent-ink-dark);
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-radius: 1px;
+}
 
-  .mood_eclipse_btn {
-    display: inline-flex;
-    align-items: center;
-    column-gap: 1rem;
-    background: rgba(23, 18, 16, 0.62);
-    border: 1px solid rgba(236, 174, 147, 0.24);
-    border-radius: 999px;
-    padding: 0.4rem 1.4rem;
-    min-height: 4.4rem;
-    box-shadow: var(--sc-edge);
-    transition: border-color 180ms var(--sc-ease-out), transform 160ms var(--sc-ease-out);
+.btn-header-reserve {
+  background: transparent;
+  border: 1px solid rgba(200, 169, 126, 0.65);
+  color: var(--ink-light);
+  padding: 0.62rem 1.2rem;
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-text);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
 
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        border-color: rgba(236, 174, 147, 0.65);
-      }
-    }
-
-    &:active {
-      transform: scale(0.97);
-    }
+  &:hover {
+    background-color: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: var(--accent-ink-dark);
   }
 
-  .mood_eclipse_svg {
-    width: 6.4rem;
-    height: 2.8rem;
-    overflow: visible;
-  }
-
-  .mood_eclipse_ring {
-    fill: none;
-    stroke: $color_button_accent;
-    stroke-width: 1.5;
-    transition: stroke 240ms var(--sc-ease-out);
-  }
-
-  .mood_eclipse_ring--right {
-    stroke: $color_base_theme;
-  }
-
-  &.is-eclipsed .mood_eclipse_ring {
-    stroke: $color_base_theme;
-    stroke-width: 1.85;
-  }
-
-  .mood_eclipse_pip {
-    fill: rgba(245, 239, 234, 0.28);
-    transition: fill 200ms var(--sc-ease-out);
-
-    &.is-lit {
-      fill: $color_base_theme;
-    }
-  }
-
-  .mood_eclipse_badge {
-    font-family: 'Avenir-Roman', sans-serif;
-    font-size: 1.25rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: $color-white;
-    white-space: nowrap;
+  &:active {
+    transform: scale(0.97);
   }
 }
 
-.mood_header_links {
+.btn-menu {
+  display: none;
+  align-items: center;
+  gap: 0.65rem;
+  background: transparent;
+  border: 0;
+  padding: 0.4rem 0;
+  cursor: pointer;
+  color: var(--ink-light);
+}
+
+.btn-menu-label {
+  font-family: var(--font-text);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.btn-menu-lines {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 22px;
+
+  span {
+    display: block;
+    height: 1px;
+    background-color: currentColor;
+
+    &:last-child {
+      width: 14px;
+      margin-left: auto;
+    }
+  }
+}
+
+/* Editorial Slide-Over Menu Drawer (matching mood-nairobi .menu-dialog) */
+.menu-drawer-backdrop {
   position: fixed;
-  z-index: 2;
-  background-color: rgba(13, 10, 9, 0.97);
-  width: 100%;
-  height: 100vh;
   inset: 0;
+  z-index: 80;
+  background-color: rgba(10, 9, 8, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
+}
+
+.menu-drawer-panel {
+  background-color: var(--canvas-dark);
+  color: var(--ink-light);
+  width: min(460px, 100vw);
+  height: 100dvh;
+  border-left: 1px solid var(--hairline-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem var(--gutter);
+  overflow-y: auto;
+}
+
+.menu-dialog-top {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+}
 
-  &_nav {
-    display: flex;
+.menu-dialog-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
 
-    &_ul {
-      display: flex;
-      list-style: none;
-      column-gap: 4.2rem;
-      row-gap: 2.4rem;
-      flex-wrap: wrap;
-      justify-content: center;
+.dialog-close {
+  background: transparent;
+  border: 1px solid var(--hairline-dark);
+  color: var(--ink-light);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sharp);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out);
 
-      @include respond-below(sm) {
-        flex-direction: column;
-        align-items: center;
-      }
+  &:hover {
+    border-color: var(--accent-dark);
+    color: var(--accent-dark);
+  }
+}
 
-      &_li,
-      a {
-        color: $color-white;
-        list-style: none;
-        font-family: 'LeGrandRegular-Regular', serif;
-        font-size: 5.2rem;
-        cursor: pointer;
-        text-decoration: none;
-        transition: color 160ms var(--sc-ease-out);
+.menu-dialog-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-block: 2rem;
 
-        @include respond-below(sm) {
-          font-size: 3.6rem;
-        }
+  a {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink-light);
+    text-decoration: none;
+    transition: color 150ms var(--ease-out), transform 180ms var(--ease-out);
 
-        &:hover {
-          color: $color_base_theme;
-        }
-
-        &.active,
-        &[aria-current='page'] {
-          color: $color_base_theme;
-          text-decoration: underline;
-          text-underline-offset: 0.8rem;
-        }
-      }
+    &:hover,
+    &.active {
+      color: var(--accent-dark);
+      transform: translateX(6px);
     }
+  }
+}
+
+.menu-dialog-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.menu-dialog-contact {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-light-soft);
+}
+
+@media (max-width: 1020px) {
+  .site-nav {
+    display: none;
+  }
+
+  .btn-menu {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 720px) {
+  .btn-header-reserve {
+    display: none;
   }
 }

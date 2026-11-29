@@ -53,12 +53,12 @@
       flex-direction: column;
       row-gap: 2rem;
       background-image: linear-gradient(to right, #0000008d, #0000008d),
-        url('../../assets/img/asset-2.png');
+        url('../../assets/img/webp/asset-2.webp');
       position: relative;
 
       &.service_desc {
         background-image: linear-gradient(to right, #0000008d, #0000008d),
-          url('../../assets/img/ladies.png');
+          url('../../assets/img/nairobi/hero-apothecary.webp');
       }
 
       @include respond-below(sm) {
@@ -197,15 +197,15 @@
 
             &:first-child {
               background-image: linear-gradient(to right, #00000046, #0000008d),
-                url('../../assets/img/ladies.png');
+                url('../../assets/img/nairobi/hero-apothecary.webp');
             }
             &:nth-child(2) {
               background-image: linear-gradient(to right, #00000046, #0000008d),
-                url('../../assets/img/men.png');
+                url('../../assets/img/webp/men.webp');
             }
             &:nth-child(3) {
               background-image: linear-gradient(to right, #00000046, #0000008d),
-                url('../../assets/img/massage.png');
+                url('../../assets/img/webp/massage.webp');
             }
 
             &_heading {
@@ -354,7 +354,7 @@
       &_wrapper {
         width: 100%;
         background-image: linear-gradient(to bottom, #0000007c, #000000c7),
-          url('../../assets/img/quote.png');
+          url('../../assets/img/webp/quote.webp');
         height: 50vh;
         background-size: cover;
         background-position: top;

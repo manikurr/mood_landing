@@ -1,142 +1,118 @@
-.footer {
-  background-color: $color-black;
-  min-height: 33vh;
+/* ==========================================================================
+   MOOD NAIROBI CLOSING SANCTUARY & FOOTER
+   ========================================================================== */
+.closing-sanctuary {
+  background-color: var(--surface-dark);
+  color: var(--ink-light);
+  border-top: 1px solid var(--hairline-dark);
+  padding-block: var(--section-pad);
+}
 
-  @include respond-below(sm) {
-    min-height: auto;
+.closing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: end;
+}
+
+.closing-eyebrow {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-text);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.closing-title {
+  margin: 0 0 2.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.8vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink-light);
+
+  em {
+    font-style: italic;
+    color: var(--accent-dark);
+  }
+}
+
+.closing-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.detail-block {
+  h3 {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-text);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
   }
 
-  &_wrapper {
-    min-height: 30vh;
-    background-color: #595959;
-    padding: 3rem 10vw;
+  p,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--ink-light-soft);
+  }
 
-    @include respond-below(sm) {
-      min-height: auto;
-      padding: 3rem 4vw;
-      width: 100%;
-    }
+  a {
+    color: var(--ink-light-soft);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
 
-    &_container {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      column-gap: 5rem;
-
-      @include respond-below(sm) {
-        grid-template-columns: repeat(2, 1fr);
-        column-gap: 3rem;
-        row-gap: 2.5rem;
-        place-content: center;
-        padding: 1rem 0 4rem 0;
-      }
-
-      &_cont {
-        display: flex;
-        flex-direction: column;
-        color: $color-white;
-        padding: 0 1rem;
-
-        &_name {
-          font-family: 'LeGrandRegular-Regular', serif;
-          font-size: 3.5rem;
-          text-transform: uppercase;
-
-          & span {
-            &:first-child {
-              margin-left: 0;
-            }
-            &:last-child {
-              margin-left: -1.5rem;
-            }
-          }
-        }
-
-        &_services_ul {
-          display: flex;
-          flex-direction: row;
-          flex-wrap: wrap;
-          column-gap: 1.2rem;
-          row-gap: 0.4rem;
-          list-style: none;
-          margin-top: -0.6rem;
-          margin-left: 0.8rem;
-
-          &_li {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            font-family: 'Saudagar', serif;
-            font-size: 1.2rem;
-
-            &::before {
-              background-color: $color-white;
-              content: '';
-              height: 0.5rem;
-              width: 0.5rem;
-              position: absolute;
-              left: -0.75rem;
-              border-radius: 50%;
-            }
-          }
-        }
-
-        &_p {
-          font-size: 1.6rem;
-          font-family: 'Avenir-Roman', sans-serif;
-          margin-top: 2rem;
-        }
-
-        &_address_icon {
-          margin-top: 1rem;
-          display: flex;
-
-          & svg {
-            width: 3rem;
-            height: 3rem;
-            fill: $color-white;
-          }
-        }
-
-        &_h6 {
-          font-family: 'Avenir-Roman', sans-serif;
-          font-size: 2rem;
-          font-weight: normal;
-          text-align: left;
-          border-bottom: 1px solid $color_base_theme;
-          width: fit-content;
-          margin-bottom: 1rem;
-        }
-
-        &_address {
-          &_ul {
-            display: flex;
-            flex-direction: column;
-            list-style: none;
-
-            &_li {
-              font-size: 1.35rem;
-              font-family: 'Avenir-Roman', sans-serif;
-              line-height: 1.65;
-            }
-          }
-        }
-      }
+    &:hover {
+      color: var(--ink-light);
+      border-bottom-color: var(--accent-dark);
     }
   }
 }
 
-.footer_link {
-  color: $color-white;
-  text-decoration: underline;
-  text-underline-offset: 0.35rem;
-  transition: color 150ms var(--sc-ease-out);
+.site-footer {
+  background-color: var(--canvas-dark);
+  border-top: 1px solid var(--hairline-dark);
+  padding-block: 1.85rem;
+}
 
-  &:hover {
-    color: $color_base_theme;
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-light-soft);
+}
+
+.footer-brand {
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--ink-light);
+}
+
+@media (max-width: 1020px) {
+  .closing-grid {
+    grid-template-columns: 1fr;
   }
 }
 
-.footer_nav_links {
-  row-gap: 0.4rem;
+@media (max-width: 720px) {
+  .closing-details {
+    grid-template-columns: 1fr;
+  }
 }
