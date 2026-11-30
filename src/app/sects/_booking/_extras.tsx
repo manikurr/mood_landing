@@ -2,7 +2,7 @@ import React from 'react';
 import { EXTRA_PRODUCTS, useBooking } from './BookingContext';
 
 const Extras: React.FC = () => {
-  const { selectedExtras, toggleExtra, nextStep } = useBooking();
+  const { selectedExtras, toggleExtra } = useBooking();
 
   return (
     <div className="step-panel">
@@ -35,12 +35,6 @@ const Extras: React.FC = () => {
             </button>
           );
         })}
-      </div>
-
-      <div>
-        <button type="button" className="btn-primary" onClick={nextStep}>
-          Continue
-        </button>
       </div>
     </div>
   );

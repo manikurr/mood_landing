@@ -37,7 +37,10 @@ const Header: React.FC = () => {
     <>
       <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
         <NavLink to="/" className="brand-mark" aria-label="Mood Studio Home">
-          <img src={logo} alt="MOOD Studio" className="brand-logo" width={104} height={30} />
+          <span className="brand-lockup">
+            <img src={logo} alt="MOOD Studio" className="brand-logo" width={98} height={28} />
+            <span className="brand-sub">Hair &middot; Nails &middot; Barber</span>
+          </span>
         </NavLink>
 
         <nav className="site-nav" aria-label="Primary">

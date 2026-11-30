@@ -23,7 +23,7 @@ const computeEndTime = (startHHMM: string, durationMins: number): string => {
 };
 
 const BookingTime: React.FC = () => {
-  const { selectedDate, selectedTime, setSelectedTime, totalDurationMins, nextStep } =
+  const { selectedDate, selectedTime, setSelectedTime, totalDurationMins } =
     useBooking();
 
   const isSunday = selectedDate ? new Date(`${selectedDate}T12:00:00`).getDay() === 0 : false;
@@ -57,12 +57,6 @@ const BookingTime: React.FC = () => {
             </button>
           );
         })}
-      </div>
-
-      <div>
-        <button type="button" className="btn-primary" onClick={nextStep}>
-          Continue
-        </button>
       </div>
     </div>
   );

@@ -6,17 +6,16 @@ import Footer from '../commons/_footer';
 import { useRitual } from '../context/RitualContext';
 import { SERVICE_MENU_ITEMS } from '../data/studioCatalog';
 
+import HeroTransformation from '../../assets/img/nairobi/hero-transformation.webp';
 import Asset1 from '../../assets/img/webp/asset-1.webp';
 import Asset2 from '../../assets/img/webp/asset-2.webp';
 import Asset3 from '../../assets/img/webp/asset-3.webp';
-import Asset4 from '../../assets/img/webp/asset-4.webp';
 import LadiesImg from '../../assets/img/webp/ladies.webp';
 import MenImg from '../../assets/img/webp/men.webp';
 import MassageImg from '../../assets/img/webp/massage.webp';
-import MeetImg from '../../assets/img/webp/meet.webp';
-import QuoteImg from '../../assets/img/webp/quote.webp';
-import Prod1 from '../../assets/img/webp/product-1.webp';
-import Prod2 from '../../assets/img/webp/product-2.webp';
+import CraftStageImg from '../../assets/img/webp/craft-editorial-stage.webp';
+import Prod1 from '../../assets/img/webp/product-davines.webp';
+import Prod2 from '../../assets/img/webp/product-keratin-olaplex.webp';
 
 const HERO_SLIDES = [
   {
@@ -49,9 +48,9 @@ const HERO_SLIDES = [
   },
   {
     id: 'nail-sanctuary',
-    eyebrow: 'BIAB Nails · Hair Couture · Dermal & Barbering',
-    titleLead: 'Ready for your',
-    titleEmphasis: 'Transformation?',
+    eyebrow: 'Molecular Bond Architecture · Olaplex & Davines',
+    titleLead: 'Beauty doesn\u2019t require sacrifice.',
+    titleEmphasis: 'Beauty needs care.',
     subtitle:
       'Transparent KES pricing starting from KES 850, backed by Certified B-Corp Davines, patented Olaplex, and Amazon Keratin.',
     image: Asset3,
@@ -61,19 +60,16 @@ const HERO_SLIDES = [
     secondaryLabel: 'Meet Our Specialists',
     secondaryTo: '/about-us',
   },
+] as const;
+
+const LADIES_SLIDES = [
   {
-    id: 'bond-care',
-    eyebrow: 'Molecular Bond Architecture · Olaplex & Davines',
-    titleLead: 'Beauty doesn\u2019t require sacrifice.',
-    titleEmphasis: 'Beauty needs care.',
-    subtitle:
-      'Led by Creative Hair Director Flani Poetic and our senior roster — unhurried craft paced around long-term hair and skin health.',
-    image: Asset4,
-    alt: 'Mood Studio styling sanctuary on the 14th floor of GTC Westlands',
-    primaryLabel: 'Meet the Team',
-    primaryTo: '/about-us',
-    secondaryLabel: 'Book Appointment',
-    secondaryTo: '/booking',
+    src: LadiesImg,
+    alt: 'Natural textured curl styling at Mood Studio',
+  },
+  {
+    src: HeroTransformation,
+    alt: 'Editorial beauty portrait showcasing glossy curls and sleek silk-pressed waves',
   },
 ] as const;
 
@@ -165,6 +161,7 @@ const Services: React.FC = () => {
   const [slideIdx, setSlideIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [activeDisciplineKey, setActiveDisciplineKey] = useState<string>('hair');
+  const [ladiesSlideIdx, setLadiesSlideIdx] = useState(0);
   const [ritualTabKey, setRitualTabKey] = useState<string>('hair');
   const [consultSubmitted, setConsultSubmitted] = useState(false);
 
@@ -175,6 +172,14 @@ const Services: React.FC = () => {
     }, 6500);
     return () => window.clearInterval(timer);
   }, [isPaused]);
+
+  useEffect(() => {
+    if (activeDisciplineKey !== 'hair') return undefined;
+    const timer = window.setInterval(() => {
+      setLadiesSlideIdx((prev) => (prev + 1) % LADIES_SLIDES.length);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, [activeDisciplineKey]);
 
   const activeSlide = HERO_SLIDES[slideIdx];
   const activeDiscipline =
@@ -222,6 +227,7 @@ const Services: React.FC = () => {
                 <em>{activeSlide.titleEmphasis}</em>
               </h1>
               <p className="hero-subtitle">{activeSlide.subtitle}</p>
+
               <div className="hero-cta-row">
                 <button
                   type="button"
@@ -286,61 +292,124 @@ const Services: React.FC = () => {
           </div>
         </section>
 
-        {/* ACT 2: SUNLIT TRAVERTINE PHILOSOPHY SPREAD (ORIGINAL MANIFESTO + REAL PHOTOS) */}
-        <section className="section-light" aria-labelledby="craft-heading">
-          <div className="container philosophy-grid">
-            <div>
-              <p className="eyebrow">Place Where Your Health &amp; Beauty Starts</p>
-              <h2 id="craft-heading" className="section-heading">
-                Unhurried craft, tailored to every <em>strand.</em>
+        {/* ACT 2: UNHURRIED CRAFT EDITORIAL SECTION (TAILORED TO EVERY STRAND) */}
+        <section className="section-craft" aria-labelledby="craft-heading">
+          <div className="container craft-grid">
+            <div className="craft-copy">
+              <div className="craft-eyebrow">
+                <span>BEAUTY &middot; CARE &middot; CONFIDENCE</span>
+                <span className="craft-eyebrow-rule" aria-hidden="true" />
+              </div>
+
+              <h2 id="craft-heading" className="craft-heading">
+                Unhurried craft,
+                <br />
+                tailored to every <em className="craft-strand-gold">strand.</em>
               </h2>
-              <p className="lead-body">
-                We offer a wide range of hair and beauty rituals that honor the unique structure,
-                porosity, and rhythm of every client. From precision cuts and silk blowouts to
-                dimensional color, extensions, and restorative scalp therapy, every chair is paced
+
+              <p className="craft-body">
+                We offer a wide range of hair and beauty rituals that honour the unique structure,
+                texture, and rhythm of every client. From precision cuts and silk blowouts to
+                dimensioned colour, extensions, and restorative scalp therapy, every chair is paced
                 around care rather than volume.
               </p>
-              <p className="secondary-body">
-                Pause for one breath. Every strand remembers how it was treated — which is why every
-                appointment on the 14th floor opens with a diagnostic consultation and unhurried
-                attention.
-              </p>
 
-              <dl className="sanctuary-notes">
-                <div>
-                  <dt>Verified Formulation Houses</dt>
-                  <dd>Davines sustainable botanicals, Olaplex bond builders, Amazon Keratin</dd>
+              <div className="craft-badges-row">
+                <div className="craft-badge-item">
+                  <span className="craft-badge-icon" aria-hidden="true">
+                    <svg
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M6 3h12l4 7-10 11L2 10l4-7z" />
+                      <path d="M2 10h20" />
+                      <path d="M10 3l-2 7 4 11 4-11-2-7" />
+                    </svg>
+                  </span>
+                  <div className="craft-badge-text">
+                    <span>Premium</span>
+                    <span>Services</span>
+                  </div>
                 </div>
-                <div>
-                  <dt>14th-Floor Hospitality</dt>
-                  <dd>3-hour validated GTC Level B2 parking &amp; private hijab-friendly suites</dd>
-                </div>
-              </dl>
 
-              <button type="button" className="link-action" onClick={() => navigate('/serve')}>
-                Explore Full Price Menu
+                <div className="craft-badge-divider" aria-hidden="true" />
+
+                <div className="craft-badge-item">
+                  <span className="craft-badge-icon" aria-hidden="true">
+                    <svg
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M12 3c-1.8 3.5-2.8 7-2 11 1.2-2.5 3-4 4-4s2.8 1.5 4 4c.8-4-.2-7.5-2-11-1.2-2-2.8-2-4 0z" />
+                      <path d="M10 14c-2.5-3-6-3.5-7.5-.5-1 2 0 5 4 6 2 .5 4 0 5.5-1.5" />
+                      <path d="M14 14c2.5-3 6-3.5 7.5-.5 1 2 0 5-4 6-2 .5-4 0-5.5-1.5" />
+                      <path d="M6.5 19.5c2.5 1.5 5 1.5 5.5 1.5s3 0 5.5-1.5" />
+                    </svg>
+                  </span>
+                  <div className="craft-badge-text">
+                    <span>Expert</span>
+                    <span>Care</span>
+                  </div>
+                </div>
+
+                <div className="craft-badge-divider" aria-hidden="true" />
+
+                <div className="craft-badge-item">
+                  <span className="craft-badge-icon" aria-hidden="true">
+                    <svg
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg>
+                  </span>
+                  <div className="craft-badge-text">
+                    <span>A Sanctuary</span>
+                    <span>of Beauty</span>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="btn-pill-dark"
+                onClick={() => navigate('/serve')}
+              >
+                <span>Explore Our Services</span>
+                <span className="btn-pill-arrow" aria-hidden="true">&rarr;</span>
               </button>
             </div>
 
-            <div className="philosophy-media">
-              <figure className="editorial-frame editorial-frame--primary">
+            <div className="craft-media-stage">
+              <div className="craft-stage-wrap">
                 <img
-                  src={MeetImg}
-                  alt="Editorial braided styling crafted by Mood Studio"
-                  width={868}
-                  height={1168}
+                  src={CraftStageImg}
+                  alt="Unhurried craft, tailored hair braiding couture and radiant beauty rituals at Mood Studio"
+                  width={1158}
+                  height={1012}
+                  className="craft-stage-img"
                   loading="lazy"
                 />
-              </figure>
-              <figure className="editorial-frame editorial-frame--overlap">
-                <img
-                  src={QuoteImg}
-                  alt="Warm sunlight illuminating healthy skin and eyes at Mood Studio"
-                  width={1400}
-                  height={620}
-                  loading="lazy"
-                />
-              </figure>
+              </div>
             </div>
           </div>
         </section>
@@ -384,13 +453,63 @@ const Services: React.FC = () => {
 
               <div className="disciplines-stage">
                 <div className="discipline-visual-stack">
-                  <img
-                    src={activeDiscipline.image}
-                    alt={activeDiscipline.alt}
-                    width={1280}
-                    height={1414}
-                    loading="lazy"
-                  />
+                  {activeDiscipline.key === 'hair' ? (
+                    <>
+                      <img
+                        src={LADIES_SLIDES[ladiesSlideIdx].src}
+                        alt={LADIES_SLIDES[ladiesSlideIdx].alt}
+                        width={1280}
+                        height={1414}
+                        loading="lazy"
+                      />
+                      <div className="discipline-slider-controls" aria-label="Ladies hair styling slideshow">
+                        <div className="hero-markers">
+                          {LADIES_SLIDES.map((s, idx) => (
+                            <button
+                              key={s.alt}
+                              type="button"
+                              className="hero-marker"
+                              aria-label={`Ladies styling look ${idx + 1}`}
+                              aria-current={idx === ladiesSlideIdx ? 'true' : 'false'}
+                              onClick={() => setLadiesSlideIdx(idx)}
+                            />
+                          ))}
+                        </div>
+                        <div className="hero-nav-buttons">
+                          <button
+                            type="button"
+                            className="hero-ctrl-btn"
+                            aria-label="Previous ladies look"
+                            onClick={() =>
+                              setLadiesSlideIdx(
+                                (prev) => (prev - 1 + LADIES_SLIDES.length) % LADIES_SLIDES.length
+                              )
+                            }
+                          >
+                            &lsaquo;
+                          </button>
+                          <button
+                            type="button"
+                            className="hero-ctrl-btn"
+                            aria-label="Next ladies look"
+                            onClick={() =>
+                              setLadiesSlideIdx((prev) => (prev + 1) % LADIES_SLIDES.length)
+                            }
+                          >
+                            &rsaquo;
+                          </button>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <img
+                      src={activeDiscipline.image}
+                      alt={activeDiscipline.alt}
+                      width={1280}
+                      height={1414}
+                      loading="lazy"
+                    />
+                  )}
                 </div>
 
                 <div>

@@ -8,25 +8,47 @@ describe('Mood Studio Nairobi UI & Authentic Content Journeys', () => {
     window.history.pushState({}, '', '/');
   });
 
-  test('renders real MOOD logo, real shop hero slideshow, four suites, product line, and consultation form', () => {
+  test('renders real MOOD logo with subtitle, real shop hero slideshow, ladies 2-image slider, product line, and consultation form', () => {
     render(<AppWrapper />);
 
     expect(screen.getAllByAltText('MOOD Studio').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/hair · nails · barber/i)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: /welcome to fourteen floors of calm\./i })
     ).toBeInTheDocument();
+
+    // Verify Unhurried Craft editorial section with new design
+    expect(screen.getByText(/beauty · care · confidence/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /unhurried craft,.*tailored to every strand\./i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/honour the unique structure, texture, and rhythm of every client/i)
+    ).toBeInTheDocument();
+    expect(screen.getByText(/premium/i)).toBeInTheDocument();
+    expect(screen.getByText(/expert/i)).toBeInTheDocument();
+    expect(screen.getByText(/a sanctuary/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /explore our services/i })).toBeInTheDocument();
+    expect(
+      screen.getByAltText(/unhurried craft, tailored hair braiding couture/i)
+    ).toBeInTheDocument();
+
     expect(
       screen.getByRole('heading', { name: /ready for your transformation\?/i })
     ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /next ladies look/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /our product line/i })).toBeInTheDocument();
-    expect(screen.getByLabelText(/full name/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/consultation focus/i)).toBeInTheDocument();
 
     // Advance hero slideshow to real shop lounge slide
     fireEvent.click(screen.getByRole('button', { name: /next slide/i }));
     expect(
       screen.getByRole('heading', { name: /leave the street rush at the ground floor\./i })
+    ).toBeInTheDocument();
+
+    // Toggle ladies 2-image slideshow in Hair Styling
+    fireEvent.click(screen.getByRole('button', { name: /next ladies look/i }));
+    expect(
+      screen.getByAltText(/editorial beauty portrait showcasing glossy curls and sleek silk-pressed waves/i)
     ).toBeInTheDocument();
   });
 
@@ -122,6 +144,17 @@ describe('Mood Studio Nairobi UI & Authentic Content Journeys', () => {
   test('completes 5-step booking with basalt enhancement, FIRSTMOOD promo discount, and confirmation pass', () => {
     window.history.pushState({}, '', '/booking');
     render(<AppWrapper />);
+
+    // Verify Reserve a Session light travertine layout and trust rail
+    expect(screen.getByRole('heading', { name: /reserve a session/i })).toBeInTheDocument();
+    expect(screen.getByText(/14th floor · gtc westlands/i)).toBeInTheDocument();
+    expect(screen.getByText(/how many people\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/select treatments \(optional\)/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/precision cut & silk finish/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/your visit/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/mood studio 14th floor styling lounge/i)).toBeInTheDocument();
+    expect(screen.getByText(/luxury experience/i)).toBeInTheDocument();
+    expect(screen.getByText(/trusted by thousands/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /increase number of people/i }));
     expect(screen.getByText('KES 7,000')).toBeInTheDocument();

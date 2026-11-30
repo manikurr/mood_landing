@@ -13,8 +13,8 @@ import Asset1 from '../../assets/img/webp/asset-1.webp';
 import Asset2 from '../../assets/img/webp/asset-2.webp';
 import Asset3 from '../../assets/img/webp/asset-3.webp';
 import Asset5 from '../../assets/img/webp/asset-5.webp';
-import Prod1 from '../../assets/img/webp/product-1.webp';
-import Prod2 from '../../assets/img/webp/product-2.webp';
+import Prod1 from '../../assets/img/webp/product-davines.webp';
+import Prod2 from '../../assets/img/webp/product-keratin-olaplex.webp';
 
 const SHOP_GALLERY = [
   {

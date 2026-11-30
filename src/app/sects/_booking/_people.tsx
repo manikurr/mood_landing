@@ -1,19 +1,61 @@
 import React from 'react';
-import { SERVICE_MENU_ITEMS, STUDIO_SPECIALISTS } from '../../data/studioCatalog';
+import { STUDIO_SPECIALISTS } from '../../data/studioCatalog';
 import { useBooking } from './BookingContext';
+
+import TreatPrecisionCut from '../../../assets/img/webp/treat-precision-cut.webp';
+import TreatSilkPress from '../../../assets/img/webp/treat-silk-press.webp';
+import TreatBalayage from '../../../assets/img/webp/treat-balayage.webp';
+import TreatOlaplex from '../../../assets/img/webp/treat-olaplex.webp';
+import TreatFade from '../../../assets/img/webp/treat-fade.webp';
+import TreatFacial from '../../../assets/img/webp/treat-facial.webp';
 
 const MIN_GUESTS = 1;
 const MAX_GUESTS = 10;
 
-const FEATURED_BOOKING_SERVICES = [
-  'signature-silk-press',
-  'precision-cut',
-  'full-balayage-gloss',
-  'olaplex-bond-repair',
-  'gel-builder-manicure',
-  'luxury-spa-pedicure',
-  'radiance-glow-facial',
-  'executive-skin-fade',
+interface FeaturedBookingTreatment {
+  id: string;
+  name: string;
+  price: number;
+  image: string;
+}
+
+const FEATURED_TREATMENTS: FeaturedBookingTreatment[] = [
+  {
+    id: 'precision-cut',
+    name: 'Precision Cut & Silk Finish',
+    price: 2500,
+    image: TreatPrecisionCut,
+  },
+  {
+    id: 'signature-silk-press',
+    name: 'Signature Thermal Silk Press',
+    price: 3000,
+    image: TreatSilkPress,
+  },
+  {
+    id: 'full-balayage-gloss',
+    name: 'Dimensional Balayage & Olaplex Gloss',
+    price: 6500,
+    image: TreatBalayage,
+  },
+  {
+    id: 'olaplex-bond-repair',
+    name: 'Complete Olaplex Stand-Alone Bond Ritual',
+    price: 4000,
+    image: TreatOlaplex,
+  },
+  {
+    id: 'executive-skin-fade',
+    name: 'Executive Precision Fade & Wash',
+    price: 1800,
+    image: TreatFade,
+  },
+  {
+    id: 'radiance-glow-facial',
+    name: 'Vitamin C & Enzyme Radiance Facial',
+    price: 4500,
+    image: TreatFacial,
+  },
 ];
 
 const People: React.FC = () => {
@@ -26,39 +68,31 @@ const People: React.FC = () => {
     toggleServiceId,
     preferredSpecialistId,
     setPreferredSpecialistId,
-    nextStep,
   } = useBooking();
-
-  const quickServices = SERVICE_MENU_ITEMS.filter((item) =>
-    FEATURED_BOOKING_SERVICES.includes(item.id)
-  );
 
   return (
     <div className="step-panel">
-      <div>
-        <h2 className="step-heading">How many people?</h2>
-        <p className="step-sub">
-          Choose your party size, tailor your treatments, and select your preferred Mood Studio
-          specialist.
-        </p>
-      </div>
+      {/* ELEVATED PEOPLE CARD */}
+      <div className="people-card">
+        <h2 className="people-heading">How many people?</h2>
+        <p className="people-sub">Perfect for you, your friends or your special someone.</p>
 
-      <div>
-        <div className="guest-stepper tabular" role="group" aria-label="Number of people">
-          <span style={{ fontSize: '0.74rem', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
-            People
-          </span>
+        <div className="people-stepper tabular" role="group" aria-label="Number of people">
           <button
             type="button"
+            className="btn-stepper-round"
             onClick={() => setGuests((prev) => Math.max(MIN_GUESTS, prev - 1))}
             aria-label="Decrease number of people"
             disabled={guests <= MIN_GUESTS}
           >
             &minus;
           </button>
-          <strong aria-live="polite">{guests}</strong>
+          <strong className="people-count" aria-live="polite">
+            {guests}
+          </strong>
           <button
             type="button"
+            className="btn-stepper-round"
             onClick={() => setGuests((prev) => Math.min(MAX_GUESTS, prev + 1))}
             aria-label="Increase number of people"
             disabled={guests >= MAX_GUESTS}
@@ -68,27 +102,57 @@ const People: React.FC = () => {
         </div>
       </div>
 
-      <div>
-        <p className="eyebrow">Select Treatments (optional or customize at studio)</p>
-        <div className="option-grid" role="group" aria-label="Popular treatments">
-          {quickServices.map((srv) => {
+      {/* SELECT TREATMENTS GRID (OPTIONAL) */}
+      <div className="treatments-section">
+        <h3 className="treatments-heading">Select Treatments (Optional)</h3>
+        <div className="treatments-grid" role="group" aria-label="Popular treatments">
+          {FEATURED_TREATMENTS.map((srv) => {
             const active = selectedServiceIds.includes(srv.id);
             return (
-              <button
+              <div
                 key={srv.id}
-                type="button"
-                aria-pressed={active}
+                className={`treatment-card${active ? ' is-active' : ''}`}
                 onClick={() => toggleServiceId(srv.id)}
-                className={`option-btn${active ? ' is-active' : ''}`}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleServiceId(srv.id);
+                  }
+                }}
+                aria-pressed={active}
               >
-                <span>{srv.name}</span>
-                <strong>KES {srv.price.toLocaleString()}</strong>
-              </button>
+                <img
+                  src={srv.image}
+                  alt={srv.name}
+                  className="treatment-thumb"
+                  width={68}
+                  height={50}
+                  loading="lazy"
+                />
+                <div className="treatment-info">
+                  <span className="treatment-name">{srv.name}</span>
+                  <span className="treatment-price">KES {srv.price.toLocaleString()}</span>
+                </div>
+                <button
+                  type="button"
+                  className={`treatment-btn-toggle${active ? ' is-active' : ''}`}
+                  aria-label={`${active ? 'Remove' : 'Add'} ${srv.name}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleServiceId(srv.id);
+                  }}
+                >
+                  {active ? '✓' : '+'}
+                </button>
+              </div>
             );
           })}
         </div>
       </div>
 
+      {/* SPECIALIST SELECTION */}
       <div className="field">
         <label htmlFor="booking-specialist">Preferred Senior Specialist</label>
         <select
@@ -105,6 +169,7 @@ const People: React.FC = () => {
         </select>
       </div>
 
+      {/* PRIVATE SUITE CHECKBOX */}
       <label className="checkbox-row" htmlFor="booking-private-suite">
         <input
           type="checkbox"
@@ -114,12 +179,6 @@ const People: React.FC = () => {
         />
         <span>Reserve our complimentary private curtain-screened / hijab-friendly suite</span>
       </label>
-
-      <div>
-        <button type="button" className="btn-primary" onClick={nextStep}>
-          Continue
-        </button>
-      </div>
     </div>
   );
 };

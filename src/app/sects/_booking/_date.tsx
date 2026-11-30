@@ -26,7 +26,7 @@ const getQuickDates = () => {
 };
 
 const BookingDate: React.FC = () => {
-  const { selectedDate, setSelectedDate, nextStep } = useBooking();
+  const { selectedDate, setSelectedDate } = useBooking();
   const quickDates = getQuickDates();
   const minDate = quickDates[0].iso;
 
@@ -77,12 +77,6 @@ const BookingDate: React.FC = () => {
             </li>
           ))}
         </ul>
-      </div>
-
-      <div>
-        <button type="button" className="btn-primary" onClick={nextStep}>
-          Continue
-        </button>
       </div>
     </div>
   );
