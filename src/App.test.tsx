@@ -45,10 +45,30 @@ describe('Mood Studio Nairobi UI & Authentic Content Journeys', () => {
       screen.getByRole('heading', { name: /leave the street rush at the ground floor\./i })
     ).toBeInTheDocument();
 
+    // Jump directly to men's executive barbering hero slide
+    fireEvent.click(screen.getByRole('button', { name: /slide 4: tailored grooming/i }));
+    expect(
+      screen.getByRole('heading', { name: /tailored grooming,.*elevated above the city\./i })
+    ).toBeInTheDocument();
+
+    // Verify dedicated men's grooming editorial section & barbershop services
+    expect(
+      screen.getByRole('heading', { name: /sharp cuts, quiet luxury,.*tailored for men\./i })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/executive precision fade & wash/i)).toBeInTheDocument();
+    expect(screen.getByText(/the gtc chairman grooming ritual/i)).toBeInTheDocument();
+
     // Toggle ladies 2-image slideshow in Hair Styling
     fireEvent.click(screen.getByRole('button', { name: /next ladies look/i }));
     expect(
       screen.getByAltText(/editorial beauty portrait showcasing glossy curls and sleek silk-pressed waves/i)
+    ).toBeInTheDocument();
+
+    // Switch to Barbershop suite and toggle its 2-image slideshow
+    fireEvent.click(screen.getByRole('tab', { name: /barbershop.*from kes 1,200/i }));
+    fireEvent.click(screen.getByRole('button', { name: /next men's look/i }));
+    expect(
+      screen.getByAltText(/hot-towel executive barbershop ritual at mood studio/i)
     ).toBeInTheDocument();
   });
 

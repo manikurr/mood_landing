@@ -7,6 +7,9 @@ import { useRitual } from '../context/RitualContext';
 import { SERVICE_MENU_ITEMS } from '../data/studioCatalog';
 
 import HeroTransformation from '../../assets/img/nairobi/hero-transformation.webp';
+import HeroMensBarber from '../../assets/img/nairobi/hero-mens-barber.webp';
+import DisciplineBarberImg from '../../assets/img/nairobi/discipline-barber.webp';
+import CedarBeardImg from '../../assets/img/nairobi/product-cedar-beard.webp';
 import Asset1 from '../../assets/img/webp/asset-1.webp';
 import Asset2 from '../../assets/img/webp/asset-2.webp';
 import Asset3 from '../../assets/img/webp/asset-3.webp';
@@ -17,7 +20,26 @@ import CraftStageImg from '../../assets/img/webp/craft-editorial-stage.webp';
 import Prod1 from '../../assets/img/webp/product-davines.webp';
 import Prod2 from '../../assets/img/webp/product-keratin-olaplex.webp';
 
-const HERO_SLIDES = [
+interface HeroSlide {
+  id: string;
+  eyebrow: string;
+  titleLead: string;
+  titleEmphasis: string;
+  subtitle: string;
+  image: string;
+  width: number;
+  height: number;
+  objectPosition?: string;
+  alt: string;
+  primaryLabel: string;
+  primaryTo: string;
+  primarySuiteId?: string;
+  secondaryLabel: string;
+  secondaryTo: string;
+  secondaryState?: { from: string };
+}
+
+const HERO_SLIDES: readonly HeroSlide[] = [
   {
     id: 'mirror-gallery',
     eyebrow: '14th Floor · GTC Tower, Westlands, Nairobi',
@@ -26,6 +48,8 @@ const HERO_SLIDES = [
     subtitle:
       'Hair couture, nail architecture, dermal care, and executive barbering in one sunlit Nairobi sanctuary.',
     image: Asset2,
+    width: 1920,
+    height: 1080,
     alt: 'Mood Studio mirror gallery and styling stations on the 14th floor of GTC Westlands',
     primaryLabel: 'Book Appointment',
     primaryTo: '/booking',
@@ -40,6 +64,8 @@ const HERO_SLIDES = [
     subtitle:
       'Award-winning stylists, complimentary 3-hour GTC Level B2 parking, and discreet curtain-screened suites tailored to your comfort.',
     image: Asset1,
+    width: 1920,
+    height: 1080,
     alt: 'Mood Studio interior lounge overlooking Westlands, Nairobi',
     primaryLabel: 'Book Appointment',
     primaryTo: '/booking',
@@ -54,13 +80,34 @@ const HERO_SLIDES = [
     subtitle:
       'Transparent KES pricing starting from KES 850, backed by Certified B-Corp Davines, patented Olaplex, and Amazon Keratin.',
     image: Asset3,
+    width: 1920,
+    height: 1080,
     alt: 'Mood Studio manicure tables and quilted pedicure thrones',
     primaryLabel: 'View Price Menu',
     primaryTo: '/serve',
     secondaryLabel: 'Meet Our Specialists',
     secondaryTo: '/about-us',
   },
-] as const;
+  {
+    id: 'mens-grooming',
+    eyebrow: 'Executive Barbering · 14th Floor, GTC Westlands',
+    titleLead: 'Tailored grooming,',
+    titleEmphasis: 'elevated above the city.',
+    subtitle:
+      'Precision skin fades, eucalyptus hot-towel shaves, and beard architecture in a sunlit executive grooming lounge.',
+    image: HeroMensBarber,
+    width: 1344,
+    height: 756,
+    objectPosition: '68% 30%',
+    alt: 'Sharply groomed client seated in the executive barbering lounge at Mood Studio, GTC Westlands',
+    primaryLabel: 'Book Barber Session',
+    primaryTo: '/booking',
+    primarySuiteId: 'barbershop',
+    secondaryLabel: 'View Barbershop Menu',
+    secondaryTo: '/serve',
+    secondaryState: { from: 'Barbershop' },
+  },
+];
 
 const LADIES_SLIDES = [
   {
@@ -70,6 +117,17 @@ const LADIES_SLIDES = [
   {
     src: HeroTransformation,
     alt: 'Editorial beauty portrait showcasing glossy curls and sleek silk-pressed waves',
+  },
+] as const;
+
+const BARBERSHOP_SLIDES = [
+  {
+    src: DisciplineBarberImg,
+    alt: 'Sharply groomed client seated in Mood Studio executive barber chair',
+  },
+  {
+    src: MenImg,
+    alt: 'Hot-towel executive barbershop ritual at Mood Studio',
   },
 ] as const;
 
@@ -119,8 +177,8 @@ const DISCIPLINES = [
     brief: 'Executive skin fades, hot-towel shaves, and conditioning beard craft',
     note: 'Scissor-over-comb precision, eucalyptus three-towel shaves, cold stone pore sealing, and argan-cedarwood beard care.',
     meta: '30 - 80 min · Executive Grooming Chair',
-    image: MenImg,
-    alt: 'Hot-towel executive barbershop ritual at Mood Studio',
+    image: DisciplineBarberImg,
+    alt: 'Sharply groomed client seated in Mood Studio executive barber chair',
   },
 ] as const;
 
@@ -162,6 +220,7 @@ const Services: React.FC = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [activeDisciplineKey, setActiveDisciplineKey] = useState<string>('hair');
   const [ladiesSlideIdx, setLadiesSlideIdx] = useState(0);
+  const [barberSlideIdx, setBarberSlideIdx] = useState(0);
   const [ritualTabKey, setRitualTabKey] = useState<string>('hair');
   const [consultSubmitted, setConsultSubmitted] = useState(false);
 
@@ -174,23 +233,37 @@ const Services: React.FC = () => {
   }, [isPaused]);
 
   useEffect(() => {
-    if (activeDisciplineKey !== 'hair') return undefined;
-    const timer = window.setInterval(() => {
-      setLadiesSlideIdx((prev) => (prev + 1) % LADIES_SLIDES.length);
-    }, 4800);
-    return () => window.clearInterval(timer);
+    if (activeDisciplineKey === 'hair') {
+      const timer = window.setInterval(() => {
+        setLadiesSlideIdx((prev) => (prev + 1) % LADIES_SLIDES.length);
+      }, 4800);
+      return () => window.clearInterval(timer);
+    }
+    if (activeDisciplineKey === 'barbershop') {
+      const timer = window.setInterval(() => {
+        setBarberSlideIdx((prev) => (prev + 1) % BARBERSHOP_SLIDES.length);
+      }, 4800);
+      return () => window.clearInterval(timer);
+    }
+    return undefined;
   }, [activeDisciplineKey]);
 
   const activeSlide = HERO_SLIDES[slideIdx];
   const activeDiscipline =
     DISCIPLINES.find((d) => d.key === activeDisciplineKey) || DISCIPLINES[0];
   const isDisciplineAdded = selectedSuites.includes(activeDiscipline.suiteId);
+  const barberServices = SERVICE_MENU_ITEMS.filter((item) => item.category === 'Barbershop');
 
   const activeRitualGroup =
     RITUAL_TAB_MAP.find((t) => t.key === ritualTabKey) || RITUAL_TAB_MAP[0];
   const ritualItems = SERVICE_MENU_ITEMS.filter((item) =>
     (activeRitualGroup.categories as readonly string[]).includes(item.category)
   ).slice(0, 4);
+
+  const handleBookSuite = (suiteId: string) => {
+    if (!selectedSuites.includes(suiteId)) toggleSuite(suiteId);
+    navigate('/booking');
+  };
 
   const handleConsultSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -209,8 +282,13 @@ const Services: React.FC = () => {
             <img
               src={activeSlide.image}
               alt={activeSlide.alt}
-              width={1920}
-              height={1080}
+              width={activeSlide.width}
+              height={activeSlide.height}
+              style={
+                activeSlide.objectPosition
+                  ? { objectPosition: activeSlide.objectPosition }
+                  : undefined
+              }
               fetchpriority="high"
             />
           </div>
@@ -232,14 +310,22 @@ const Services: React.FC = () => {
                 <button
                   type="button"
                   className="btn-primary"
-                  onClick={() => navigate(activeSlide.primaryTo)}
+                  onClick={() =>
+                    activeSlide.primarySuiteId
+                      ? handleBookSuite(activeSlide.primarySuiteId)
+                      : navigate(activeSlide.primaryTo)
+                  }
                 >
                   {activeSlide.primaryLabel}
                 </button>
                 <button
                   type="button"
                   className="link-action"
-                  onClick={() => navigate(activeSlide.secondaryTo)}
+                  onClick={() =>
+                    activeSlide.secondaryState
+                      ? navigate(activeSlide.secondaryTo, { state: activeSlide.secondaryState })
+                      : navigate(activeSlide.secondaryTo)
+                  }
                 >
                   {activeSlide.secondaryLabel}
                 </button>
@@ -414,7 +500,171 @@ const Services: React.FC = () => {
           </div>
         </section>
 
-        {/* ACT 3: FOUR DEDICATED SUITES (INTERACTIVE ATELIER INDEX WITH REAL STUDIO PHOTOS) */}
+        {/* ACT 3: EXECUTIVE MEN'S GROOMING LOUNGE */}
+        <section className="section-mens" aria-labelledby="mens-heading">
+          <div className="container mens-grid">
+            <div className="mens-media">
+              <figure className="mens-frame mens-frame--primary">
+                <img
+                  src={DisciplineBarberImg}
+                  alt="Executive barbering portrait in sunlit travertine grooming lounge at Mood Studio"
+                  width={896}
+                  height={1200}
+                  loading="lazy"
+                />
+              </figure>
+              <figure className="mens-frame mens-frame--overlap">
+                <img
+                  src={CedarBeardImg}
+                  alt="Mood Studio cold-pressed cedar beard oil on travertine stone"
+                  width={896}
+                  height={1200}
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+
+            <div className="mens-copy">
+              <div className="craft-eyebrow mens-eyebrow">
+                <span>MEN&rsquo;S GROOMING &middot; PRECISION &middot; CARE</span>
+                <span className="craft-eyebrow-rule" aria-hidden="true" />
+              </div>
+
+              <h2 id="mens-heading" className="section-heading section-heading--light">
+                Sharp cuts, quiet luxury,
+                <br />
+                tailored for <em>men.</em>
+              </h2>
+
+              <p className="body-dark-soft mens-body">
+                Led by Head Executive Barber Kariuki Mwangi, our grooming lounge pairs razor skin
+                fades, eucalyptus three-towel shaves, and cedarwood beard conditioning with Kenyan
+                single-origin espresso and validated 3-hour GTC parking.
+              </p>
+
+              <div className="couture-service-index mens-service-index">
+                {barberServices.map((service, idx) => (
+                  <button
+                    key={service.id}
+                    type="button"
+                    className="couture-service-row"
+                    onClick={() => {
+                      if (!selectedServiceIds.includes(service.id)) toggleServiceId(service.id);
+                      navigate('/booking');
+                    }}
+                  >
+                    <span className="couture-service-num">{String(idx + 1).padStart(2, '0')}</span>
+                    <span className="couture-service-main">
+                      <span className="couture-service-name">{service.name}</span>
+                      <span className="couture-service-desc">
+                        {service.durationMins} min &middot; {service.description}
+                      </span>
+                    </span>
+                    <span className="couture-service-price">
+                      KES {service.price.toLocaleString()}
+                    </span>
+                    <span className="couture-service-arrow" aria-hidden="true">
+                      &rarr;
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="craft-badges-row mens-badges-row">
+                <div className="craft-badge-item">
+                  <span className="craft-badge-icon" aria-hidden="true">
+                    <svg
+                      width="26"
+                      height="26"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <circle cx="6" cy="6" r="3" />
+                      <circle cx="6" cy="18" r="3" />
+                      <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                      <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                      <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                    </svg>
+                  </span>
+                  <div className="craft-badge-text">
+                    <span>Master</span>
+                    <span>Barbers</span>
+                  </div>
+                </div>
+
+                <div className="craft-badge-divider" aria-hidden="true" />
+
+                <div className="craft-badge-item">
+                  <span className="craft-badge-icon" aria-hidden="true">
+                    <svg
+                      width="26"
+                      height="26"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                    </svg>
+                  </span>
+                  <div className="craft-badge-text">
+                    <span>Hot-Towel</span>
+                    <span>Shave</span>
+                  </div>
+                </div>
+
+                <div className="craft-badge-divider" aria-hidden="true" />
+
+                <div className="craft-badge-item">
+                  <span className="craft-badge-icon" aria-hidden="true">
+                    <svg
+                      width="26"
+                      height="26"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg>
+                  </span>
+                  <div className="craft-badge-text">
+                    <span>Executive</span>
+                    <span>Lounge</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="hero-cta-row">
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() => handleBookSuite('barbershop')}
+                >
+                  Book Barber Session
+                </button>
+                <button
+                  type="button"
+                  className="link-action"
+                  onClick={() => navigate('/serve', { state: { from: 'Barbershop' } })}
+                >
+                  View Barbershop Menu
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ACT 4: FOUR DEDICATED SUITES (INTERACTIVE ATELIER INDEX WITH REAL STUDIO PHOTOS) */}
         <section className="section-dark" aria-labelledby="transformation-heading">
           <div className="container">
             <div className="disciplines-header">
@@ -494,6 +744,55 @@ const Services: React.FC = () => {
                             aria-label="Next ladies look"
                             onClick={() =>
                               setLadiesSlideIdx((prev) => (prev + 1) % LADIES_SLIDES.length)
+                            }
+                          >
+                            &rsaquo;
+                          </button>
+                        </div>
+                      </div>
+                    </>
+                  ) : activeDiscipline.key === 'barbershop' ? (
+                    <>
+                      <img
+                        src={BARBERSHOP_SLIDES[barberSlideIdx].src}
+                        alt={BARBERSHOP_SLIDES[barberSlideIdx].alt}
+                        width={896}
+                        height={1200}
+                        loading="lazy"
+                      />
+                      <div className="discipline-slider-controls" aria-label="Men's barbershop slideshow">
+                        <div className="hero-markers">
+                          {BARBERSHOP_SLIDES.map((s, idx) => (
+                            <button
+                              key={s.alt}
+                              type="button"
+                              className="hero-marker"
+                              aria-label={`Men's grooming look ${idx + 1}`}
+                              aria-current={idx === barberSlideIdx ? 'true' : 'false'}
+                              onClick={() => setBarberSlideIdx(idx)}
+                            />
+                          ))}
+                        </div>
+                        <div className="hero-nav-buttons">
+                          <button
+                            type="button"
+                            className="hero-ctrl-btn"
+                            aria-label="Previous men's look"
+                            onClick={() =>
+                              setBarberSlideIdx(
+                                (prev) =>
+                                  (prev - 1 + BARBERSHOP_SLIDES.length) % BARBERSHOP_SLIDES.length
+                              )
+                            }
+                          >
+                            &lsaquo;
+                          </button>
+                          <button
+                            type="button"
+                            className="hero-ctrl-btn"
+                            aria-label="Next men's look"
+                            onClick={() =>
+                              setBarberSlideIdx((prev) => (prev + 1) % BARBERSHOP_SLIDES.length)
                             }
                           >
                             &rsaquo;
