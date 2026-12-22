@@ -2,6 +2,9 @@
   "name": "mood_landing",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "26.x"
+  },
   "dependencies": {
     "@types/jest": "^29.5.4",
     "@types/node": "^20.5.7",
